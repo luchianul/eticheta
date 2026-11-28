@@ -1,0 +1,24 @@
+plugins { id 'com.android.application' }
+android {
+    namespace 'ro.luchian.tablou'
+    compileSdk 34
+    defaultConfig {
+        applicationId 'ro.luchian.tablou'
+        minSdk 24
+        targetSdk 34
+        versionCode Integer.parseInt(System.getenv('VERSION_CODE') ?: '1')
+        versionName "1.0." + (System.getenv('VERSION_CODE') ?: '1')
+    }
+    signingConfigs {
+        rel {
+            storeFile file('../app/etichete.jks')
+            storePassword 'etichete123'
+            keyAlias 'etichete'
+            keyPassword 'etichete123'
+        }
+    }
+    buildTypes {
+        release { minifyEnabled false; signingConfig signingConfigs.rel }
+    }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+}

@@ -11,6 +11,12 @@ import android.os.*;
 import android.util.Base64;
 import android.webkit.*;
 import java.util.*;
+import android.content.ContentValues;
+import android.content.Intent;
+import android.net.Uri;
+import android.provider.MediaStore;
+import android.widget.Toast;
+import java.io.*;
 
 /* WebView cu aplicația + punte Bluetooth LE către imprimanta Fichero D11s.
    Pagina vede un navigator.bluetooth simplificat (vezi polyfill-ul din index.html). */
@@ -44,6 +50,7 @@ public class MainActivity extends Activity {
         s.setTextZoom(100);
         web.setBackgroundColor(Color.parseColor("#FFD84D"));
         web.addJavascriptInterface(new Bridge(), "NativeBle");
+        web.addJavascriptInterface(new FileBridge(), "NativeFile");
         web.setWebChromeClient(new WebChromeClient());
         setContentView(web);
         web.loadUrl("file:///android_asset/index.html");
@@ -58,6 +65,36 @@ public class MainActivity extends Activity {
         @JavascriptInterface public void write(String b64, int id) {
             byte[] d = Base64.decode(b64, Base64.DEFAULT);
             h.post(() -> { q.add(new Object[]{d, id}); pump(); });
+        }
+    }
+
+    class FileBridge {
+        @JavascriptInterface public void save(String name, String b64, String mime) {
+            byte[] d = Base64.decode(b64, Base64.DEFAULT);
+            h.post(() -> saveFile(name, d, mime == null || mime.isEmpty() ? "application/octet-stream" : mime));
+        }
+    }
+
+    void saveFile(String name, byte[] d, String mime) {
+        try {
+            Uri uri;
+            if (Build.VERSION.SDK_INT >= 29) {
+                ContentValues cv = new ContentValues();
+                cv.put(MediaStore.MediaColumns.DISPLAY_NAME, name);
+                cv.put(MediaStore.MediaColumns.MIME_TYPE, mime);
+                cv.put(MediaStore.MediaColumns.RELATIVE_PATH, Environment.DIRECTORY_DOWNLOADS);
+                uri = getContentResolver().insert(MediaStore.Downloads.EXTERNAL_CONTENT_URI, cv);
+                try (OutputStream o = getContentResolver().openOutputStream(uri)) { o.write(d); }
+                Intent v = new Intent(Intent.ACTION_VIEW).setDataAndType(uri, mime).addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
+                Toast.makeText(this, "Salvat în Descărcări: " + name, Toast.LENGTH_LONG).show();
+                try { startActivity(Intent.createChooser(v, name)); } catch (Exception ignored) {}
+            } else {
+                File f = new File(getExternalFilesDir(null), name);
+                try (OutputStream o = new FileOutputStream(f)) { o.write(d); }
+                Toast.makeText(this, "Salvat: " + f.getAbsolutePath(), Toast.LENGTH_LONG).show();
+            }
+        } catch (Exception e) {
+            Toast.makeText(this, "Nu s-a putut salva: " + e.getMessage(), Toast.LENGTH_LONG).show();
         }
     }
 

@@ -16,9 +16,10 @@ jobs:
         with: { gradle-version: '8.9' }
       - name: Build
         env: { VERSION_CODE: '${{ github.run_number }}' }
-        run: gradle :app:assembleRelease --no-daemon
+        run: gradle :app:assembleRelease :tablou:assembleRelease --no-daemon
       - name: Release
         env: { GH_TOKEN: '${{ github.token }}' }
         run: |
           cp app/build/outputs/apk/release/app-release.apk EticheteleMele.apk
-          gh release create "v1.0.${{ github.run_number }}" EticheteleMele.apk --title "Etichetele mele 1.0.${{ github.run_number }}" --notes "APK pentru Android"
+          cp tablou/build/outputs/apk/release/tablou-release.apk EticheteTablou.apk
+          gh release create "v1.0.${{ github.run_number }}" EticheteleMele.apk EticheteTablou.apk --title "Aplicatii etichete 1.0.${{ github.run_number }}" --notes "Etichetele mele (copil) si Etichete tablou"
