@@ -8,7 +8,7 @@
 /* În aplicația Android: navigator.bluetooth simplificat, legat la puntea nativă NativeBle */
 (function(){if(!window.NativeBle)return;
 let cbs={},id=0,nl=[],dl=[],pend=null;
-const dev={name:'FICHERO',addEventListener(t,f){if(t==='gattserverdisconnected')dl.push(f)},
+const dev={name:'',addEventListener(t,f){if(t==='gattserverdisconnected')dl.push(f)},
  gatt:{connected:false,connect(){return Promise.resolve({getPrimaryService:async()=>({getCharacteristic:async u=>ch(u)})})},disconnect(){NativeBle.disconnect()}}};
 const ch=uuid=>({uuid,startNotifications:async()=>{},addEventListener(t,f){if(t==='characteristicvaluechanged')nl.push(f)},
  writeValueWithoutResponse(b){return new Promise(r=>{const i=++id;cbs[i]=r;const u=b instanceof Uint8Array?b:new Uint8Array(b);let s='';for(let k=0;k<u.length;k++)s+=String.fromCharCode(u[k]);NativeBle.write(btoa(s),i)})}});
@@ -18,7 +18,9 @@ window.__ble=function(t,a){
  else if(t==='w'){const f=cbs[a];delete cbs[a];f&&f()}
  else if(t==='n'){const u=Uint8Array.from(atob(a),c=>c.charCodeAt(0));nl.forEach(f=>f({target:{value:new DataView(u.buffer)}}))}
  else if(t==='disc'){dev.gatt.connected=false;for(const k in cbs)cbs[k]();cbs={};dl.forEach(f=>f())}};
-Object.defineProperty(navigator,'bluetooth',{configurable:true,value:{requestDevice(){nl=[];dl=[];return new Promise((res,rej)=>{pend={res,rej};NativeBle.connect()})}}});
+Object.defineProperty(navigator,'bluetooth',{configurable:true,value:{requestDevice(o){nl=[];dl=[];
+ const prefixes=((o&&o.filters)||[]).map(f=>f.namePrefix).filter(Boolean),svc=((o&&o.optionalServices)||[])[0];
+ return new Promise((res,rej)=>{pend={res,rej};if(NativeBle.connectWith&&svc)NativeBle.connectWith(JSON.stringify({prefixes,svc}));else NativeBle.connect()})}}});
 })();
 </script>
 
@@ -81,6 +83,7 @@ summary{font:600 18px Fredoka;cursor:pointer;min-height:44px;display:flex;align-
 <details>
 <summary>⚙️ Pentru părinți</summary>
 <div class="set">
+ <label>Imprimantă<select id="model"><option value="fichero">Fichero D11s (Action)</option><option value="p12">Phomemo P12</option></select></label>
  <label>Hârtie<select id="paper"><option value="0">Etichete separate</option><option value="2">Continuă</option><option value="1">Semn negru</option></select></label>
  <label>Lungime etichetă (mm)<input id="len" type="number" min="15" max="80" step="0.5" value="29"></label>
  <label>Deplasare (mm)<input id="off" type="number" min="-10" max="10" step="0.5" value="0"></label>
@@ -88,7 +91,7 @@ summary{font:600 18px Fredoka;cursor:pointer;min-height:44px;display:flex;align-
  <label class="c"><input id="flip" type="checkbox">Întoarce 180°</label>
  <label class="c"><input id="upper" type="checkbox" checked>MAJUSCULE</label>
 </div>
-<p style="margin:10px 0 0">Imprimanta Fichero de la Action, prin Bluetooth, din Chrome pe Android sau calculator. Apasă 🔵 Pornește și alege FICHERO. Eticheta implicită e 29 × 12 mm. Copilul poate pune până la 4 emoji-uri; ⬅️ șterge ultimul, 🗑️ golește tot.</p>
+<p style="margin:10px 0 0">Imprimanta Fichero de la Action sau Phomemo P12, prin Bluetooth, din Chrome pe Android sau calculator. Apasă 🔵 Pornește și alege imprimanta (FICHERO sau P12). Eticheta implicită e 29 × 12 mm. Copilul poate pune până la 4 emoji-uri; ⬅️ șterge ultimul, 🗑️ golește tot.</p>
 </details>
 
 <div class="bar">
@@ -110,7 +113,7 @@ const CATS=[
  ['❤️','❤️🧡💛💚💙💜🖤🤍💖💕👍👏🙌✌️🤞👋💪⚽🏀🎨🧸🪀🪁🎮🧩📚✏️']
 ].map(([i,s])=>[i,[...new Intl.Segmenter('ro',{granularity:'grapheme'}).segment(s)].map(x=>x.segment)]);
 const st={em:[],tx:'',n:1,cat:0};
-let P={paper:'0',len:29,off:0,den:'2',flip:false,upper:true};
+let P={model:'fichero',paper:'0',len:29,off:0,den:'2',flip:false,upper:true};
 try{const s=JSON.parse(localStorage.getItem('copil-etichete'));if(s){if(s.st)Object.assign(st,s.st);if(s.P)Object.assign(P,s.P)}}catch(e){}
 const save=()=>{try{localStorage.setItem('copil-etichete',JSON.stringify({st,P}))}catch(e){}};
 const FONT='Fredoka, system-ui, sans-serif',EMO='"Noto Color Emoji","Apple Color Emoji","Segoe UI Emoji",sans-serif';
@@ -177,11 +180,12 @@ $('clr').onclick=()=>{st.em=[];st.tx='';$('msg').textContent='Gol! Începe din n
 $('mi').onclick=()=>{st.n=Math.max(1,st.n-1);render()};$('pl').onclick=()=>{st.n=Math.min(20,st.n+1);render()};
 
 /* --- setări părinți --- */
-const sets=[['paper','value'],['len','value'],['off','value'],['den','value'],['flip','checked'],['upper','checked']];
-sets.forEach(([k,p])=>{const el=$(k);el[p]=P[k];el.onchange=()=>{P[k]=p==='checked'?el.checked:el.value;if(k==='len'||k==='off')P[k]=+el.value||0;render()}});
+const sets=[['model','value'],['paper','value'],['len','value'],['off','value'],['den','value'],['flip','checked'],['upper','checked']];
+sets.forEach(([k,p])=>{const el=$(k);el[p]=P[k];el.onchange=()=>{P[k]=p==='checked'?el.checked:el.value;if(k==='model'&&bt.dev){try{bt.dev.gatt.disconnect()}catch(e){}}if(k==='len'||k==='off')P[k]=+el.value||0;render()}});
 
 /* --- Fichero D11s prin Web Bluetooth (protocol: github.com/0xMH/fichero-printer) --- */
-const FX={svc:'000018f0-0000-1000-8000-00805f9b34fb',w:'00002af1-0000-1000-8000-00805f9b34fb',n:'00002af0-0000-1000-8000-00805f9b34fb'};
+const MODELS={fichero:{prefixes:['FICHERO','D11s'],svc:'000018f0-0000-1000-8000-00805f9b34fb',w:'00002af1-0000-1000-8000-00805f9b34fb',n:'00002af0-0000-1000-8000-00805f9b34fb'},
+  p12:{prefixes:['P12','Q12','P12PRO'],svc:'0000ff00-0000-1000-8000-00805f9b34fb',w:'0000ff02-0000-1000-8000-00805f9b34fb',n:'0000ff03-0000-1000-8000-00805f9b34fb'}};
 const bt={dev:null,wc:null,buf:[],res:null,busy:false};
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 const say=t=>{$('msg').textContent=t};
@@ -193,10 +197,11 @@ async function connect(){
   if(bt.dev&&bt.dev.gatt.connected)return;
   if(!navigator.bluetooth){say('Deschide în Chrome pe Android 📱');return}
   try{say('Caut imprimanta… 🔍');
-    const dev=await navigator.bluetooth.requestDevice({filters:[{namePrefix:'FICHERO'},{namePrefix:'D11s'}],optionalServices:[FX.svc]});
+    const M=MODELS[P.model]||MODELS.fichero;
+    const dev=await navigator.bluetooth.requestDevice({filters:M.prefixes.map(p=>({namePrefix:p})),optionalServices:[M.svc]});
     dev.addEventListener('gattserverdisconnected',()=>{bt.dev=null;bt.wc=null;conUi();render();say('Imprimanta s-a oprit 💤')});
-    const sv=await(await dev.gatt.connect()).getPrimaryService(FX.svc);
-    bt.wc=await sv.getCharacteristic(FX.w);const nc=await sv.getCharacteristic(FX.n);
+    const sv=await(await dev.gatt.connect()).getPrimaryService(M.svc);
+    bt.wc=await sv.getCharacteristic(M.w);const nc=await sv.getCharacteristic(M.n);bt.model=P.model;
     await nc.startNotifications();nc.addEventListener('characteristicvaluechanged',e=>{bt.buf.push(...new Uint8Array(e.target.value.buffer));if(bt.res){const f=bt.res;bt.res=null;f()}});
     bt.dev=dev;conUi();render();say('Imprimanta e gata! 🎉');
   }catch(e){say(e&&e.name==='NotFoundError'?'N-am găsit imprimanta. E pornită? 🔌':e&&e.message==='bt_off'?'Pornește Bluetooth-ul 📶':e&&e.message==='perm'?'Trebuie să dai voie la Bluetooth 🙏':e&&(e.name==='SecurityError'||e.name==='NotAllowedError')?'Bluetooth blocat aici. Deschide fișierul în Chrome.':'Nu merge conectarea 😕')}
@@ -214,6 +219,21 @@ $('print').onclick=async()=>{
   try{
     await document.fonts.load('600 20px Fredoka');
     const r=pack(build(labPx())),paper=+P.paper;
+    if(bt.model==='p12'){
+      const INIT=[[0x1f,0x11,0x38],[0x1f,0x11,0x11,0x1f,0x11,0x12,0x1f,0x11,0x09,0x1f,0x11,0x13],[0x1f,0x11,0x09],[0x1f,0x11,0x19,0x1f,0x11,0x11],[0x1f,0x11,0x19],[0x1f,0x11,0x07]];
+      const gap=16,tail=80,rows=gap+r.rows+tail,data=new Uint8Array(rows*12);data.set(r.data,gap*12);
+      for(let i=0;i<st.n;i++){
+        say(`Imprim… 🖨️ ${i+1} din ${st.n}`);
+        for(const c of INIT)await send(c,true,500);
+        await wr(new Uint8Array([0x1b,0x40,0x1d,0x76,0x30,0x00,12,0,rows&255,rows>>8]));
+        const t0=Date.now();
+        for(let k=0;k<data.length;k+=128){await wr(data.slice(k,k+128));await sleep(20)}
+        await sleep(100);await wr(new Uint8Array([0x1b,0x64,0x0d]));await sleep(50);await wr(new Uint8Array([0x1b,0x64,0x0d]));
+        await sleep(Math.max(1200,rows/8/12*1000-(Date.now()-t0)));
+      }
+      say(st.n>1?`Gata! ${st.n} etichete 🎉`:'Gata! 🎉');try{navigator.vibrate&&navigator.vibrate(80)}catch(e){}
+      bt.busy=false;render();return;
+    }
     const s=await send([0x10,0xff,0x40],true);
     if(s.length){const b=s[s.length-1];if(b&2)throw'Capacul e deschis 📦';if(b&4)throw'S-a terminat hârtia 📜';if(b&0x50)throw'S-a încălzit, așteaptă puțin 🔥'}
     await send([0x10,0xff,0x10,0x00,+P.den],true);await sleep(100);

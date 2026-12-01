@@ -22,7 +22,9 @@ import java.io.*;
    Pagina vede un navigator.bluetooth simplificat (vezi polyfill-ul din index.html). */
 @SuppressLint("MissingPermission")
 public class MainActivity extends Activity {
-    static final UUID SVC = UUID.fromString("000018f0-0000-1000-8000-00805f9b34fb");
+    UUID svcUuid = UUID.fromString("000018f0-0000-1000-8000-00805f9b34fb");
+    String[] prefixes = {"FICHERO", "D11S"};
+    int writeType = BluetoothGattCharacteristic.WRITE_TYPE_NO_RESPONSE;
     static final UUID WR = UUID.fromString("00002af1-0000-1000-8000-00805f9b34fb");
     static final UUID NT = UUID.fromString("00002af0-0000-1000-8000-00805f9b34fb");
     static final UUID CCCD = UUID.fromString("00002902-0000-1000-8000-00805f9b34fb");
@@ -61,6 +63,16 @@ public class MainActivity extends Activity {
 
     class Bridge {
         @JavascriptInterface public void connect() { h.post(MainActivity.this::startConnect); }
+        @JavascriptInterface public void connectWith(String cfg) {
+            try {
+                org.json.JSONObject o = new org.json.JSONObject(cfg);
+                org.json.JSONArray p = o.getJSONArray("prefixes");
+                String[] pr = new String[p.length()];
+                for (int i = 0; i < pr.length; i++) pr[i] = p.getString(i).toUpperCase(Locale.ROOT);
+                UUID u = UUID.fromString(o.getString("svc"));
+                h.post(() -> { prefixes = pr; svcUuid = u; startConnect(); });
+            } catch (Exception e) { emit("err", "cfg"); }
+        }
         @JavascriptInterface public void disconnect() { h.post(() -> { if (gatt != null) { gatt.disconnect(); } }); }
         @JavascriptInterface public void write(String b64, int id) {
             byte[] d = Base64.decode(b64, Base64.DEFAULT);
@@ -129,7 +141,9 @@ public class MainActivity extends Activity {
                 if (n == null && r.getScanRecord() != null) n = r.getScanRecord().getDeviceName();
                 if (n == null) return;
                 String u = n.toUpperCase(Locale.ROOT);
-                if (!(u.startsWith("FICHERO") || u.startsWith("D11S"))) return;
+                boolean ok = false;
+                for (String p : prefixes) if (u.startsWith(p)) { ok = true; break; }
+                if (!ok) return;
                 stopScan();
                 devName = n;
                 BluetoothDevice dev = r.getDevice();
@@ -171,10 +185,21 @@ public class MainActivity extends Activity {
         @Override public void onMtuChanged(BluetoothGatt g, int mtu, int status) { h.post(g::discoverServices); }
         @Override public void onServicesDiscovered(BluetoothGatt g, int status) {
             h.post(() -> {
-                BluetoothGattService s = g.getService(SVC);
+                BluetoothGattService s = g.getService(svcUuid);
                 if (s == null) { connecting = false; emit("err", "service"); g.disconnect(); return; }
                 wch = s.getCharacteristic(WR);
+                if (wch == null) wch = s.getCharacteristic(UUID.fromString("0000ff02-0000-1000-8000-00805f9b34fb"));
                 BluetoothGattCharacteristic n = s.getCharacteristic(NT);
+                if (n == null) n = s.getCharacteristic(UUID.fromString("0000ff03-0000-1000-8000-00805f9b34fb"));
+                for (BluetoothGattCharacteristic c : s.getCharacteristics()) {
+                    int pp = c.getProperties();
+                    if (wch == null && (pp & (BluetoothGattCharacteristic.PROPERTY_WRITE | BluetoothGattCharacteristic.PROPERTY_WRITE_NO_RESPONSE)) != 0) wch = c;
+                    if (n == null && (pp & BluetoothGattCharacteristic.PROPERTY_NOTIFY) != 0) n = c;
+                }
+                if (wch == null) { connecting = false; emit("err", "service"); g.disconnect(); return; }
+                writeType = (wch.getProperties() & BluetoothGattCharacteristic.PROPERTY_WRITE_NO_RESPONSE) != 0
+                        ? BluetoothGattCharacteristic.WRITE_TYPE_NO_RESPONSE : BluetoothGattCharacteristic.WRITE_TYPE_DEFAULT;
+                if (n == null) { connecting = false; emit("ok", devName); return; }
                 g.setCharacteristicNotification(n, true);
                 BluetoothGattDescriptor d = n.getDescriptor(CCCD);
                 if (d != null) {
@@ -198,9 +223,9 @@ public class MainActivity extends Activity {
     void pump() {
         if (writing || q.isEmpty() || gatt == null || wch == null) return;
         byte[] d = (byte[]) q.peek()[0];
-        wch.setWriteType(BluetoothGattCharacteristic.WRITE_TYPE_NO_RESPONSE);
+        wch.setWriteType(writeType);
         boolean ok;
-        if (Build.VERSION.SDK_INT >= 33) ok = gatt.writeCharacteristic(wch, d, BluetoothGattCharacteristic.WRITE_TYPE_NO_RESPONSE) == BluetoothStatusCodes.SUCCESS;
+        if (Build.VERSION.SDK_INT >= 33) ok = gatt.writeCharacteristic(wch, d, writeType) == BluetoothStatusCodes.SUCCESS;
         else { wch.setValue(d); ok = gatt.writeCharacteristic(wch); }
         if (ok) writing = true; else h.postDelayed(this::pump, 15);
     }
