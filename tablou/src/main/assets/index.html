@@ -140,14 +140,6 @@ svg{display:block}
 .cal p{margin:0 0 8px;font-size:14px}
 .cal .r{display:grid;grid-template-columns:1.2fr .8fr .8fr;gap:8px;align-items:end}
 .cal label span{font-size:12px;color:var(--mute)}
-.vgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px}
-.vgrid button{flex-direction:column;align-items:flex-start;gap:2px;min-height:64px;padding:8px 14px;border-radius:14px;background:var(--soft)}
-.vgrid b{font:700 22px "Barlow Condensed",sans-serif}
-.vgrid small{color:var(--mute);font-size:13px}
-.vrow{display:grid;grid-template-columns:1fr 86px auto;gap:8px}
-.vrow input{font:700 20px "Barlow Condensed",sans-serif}
-.dev.volt{background:light-dark(#fff6d6,#f3e3a6)}
-.dev.volt::before{content:"⚡";background:none;box-shadow:none;width:auto;height:auto;top:12px;font-size:20px;line-height:1}
 .jobs{display:flex;flex-direction:column;gap:8px}
 .jb{display:flex;align-items:center;gap:8px;background:var(--soft);border-radius:12px;padding:8px 8px 8px 14px}
 .jb.cur{box-shadow:inset 0 0 0 2px var(--acc)}
@@ -198,16 +190,6 @@ code{background:var(--soft);padding:1px 5px;border-radius:5px;font-size:13px;ove
   <div class="step"><button id="eMm" data-i18n-aria="narrower" aria-label="Mai îngust">−</button><b id="eM">1 mod</b><button id="eMp" data-i18n-aria="wider" aria-label="Mai lat">+</button><span class="info" id="eMmm"></span></div>
   <div class="acts"><button id="eL" data-i18n="moveL">◀ Mută</button><button id="eR" data-i18n="moveR">Mută ▶</button><button id="eDel" class="del" data-i18n="del">Șterge</button></div>
   <button class="pri done" data-close data-i18n="done">Gata</button>
-</section>
-
-<!-- tensiune -->
-<section class="sheet" id="shVolt" data-i18n-aria="voltT" aria-label="Tensiune">
-  <div class="grab"></div><button class="ic ghost x" data-close data-i18n-aria="close" aria-label="Închide">✕</button>
-  <h2 data-i18n="voltT">Tensiune</h2><p class="sub" data-i18n="voltSub">Alege tensiunea. Lățimea se pune după numărul de poli.</p>
-  <div class="vgrid" id="vGrid"></div>
-  <h3 data-i18n="voltOther">Altă tensiune</h3>
-  <div class="vrow"><input id="vT" placeholder="ex. 3×230V+N" autocomplete="off"><select id="vP" aria-label="Poli"><option value="1">1P</option><option value="2">2P</option><option value="3" selected>3P</option><option value="4">4P</option></select><button class="pri" id="vAdd" data-i18n="add">Adaugă</button></div>
-  <p class="help" data-i18n="voltHelp">Semnul × îl pui și cu litera x: scrie 3x230V și se face 3×230V.</p>
 </section>
 
 <!-- imprimantă -->
@@ -706,7 +688,7 @@ ro:{app:'Etichete tablou',printer:'Imprimantă',settings:'Setări',jobPh:'Nume l
  notFound:'N-am găsit imprimanta. E pornită?',btOff:'Pornește Bluetooth-ul.',perm:'Trebuie să dai voie la Bluetooth.',btBlocked:'Bluetooth e blocat aici. Folosește aplicația Android sau butonul PNG.',connErr:'Nu m-am putut conecta: {0}',
  printing:'Imprim {0} ({1}/{2})…',sentRows:'Gata, am trimis {0} {1}. Taie pe contur.',sentLabels:'Gata: {0} etichete, câte una pe aparat. Taie la semne și lipește fiecare deasupra aparatului ei.',printErr:'Eroare la imprimare: {0}',
  lid:'capacul e deschis',noPaper:'nu are hârtie',hot:'s-a încălzit, așteaptă puțin',rowEmpty:'Rândul e gol.',imgSaved:'Imagine salvată: {0}',saveCancel:'Salvare anulată.',imgErr:'Nu s-a putut salva imaginea.',instErr:'Instalarea nu a mers aici.',
- volt:'+ Tensiune',voltT:'Tensiune',voltSub:'Alege tensiunea. Lățimea se pune după numărul de poli.',voltOther:'Altă tensiune',add:'Adaugă',voltHelp:'Semnul × îl pui și cu litera x: scrie 3x230V și se face 3×230V.',voltAdded:'Am pus {0} pe {1} module.',poles:'poli',
+ tooLongPrint:'{0} are {1} module, mai mult decât {2} cât are șina. Scurtează rândul sau mărește „Module pe rând” din Setări.',
  presets:['Iluminat','Prize','Bucătărie','Cuptor','Plită','Baie','Boiler','Mașină spălat','Uscător','Frigider','Hotă','Dormitor','Living','Birou','Exterior','Garaj','Pompă căldură','Încărcare auto','Rezervă'],
  demoSubs:['Iluminat','Prize','Bucătărie','Cuptor','Plită','Baie','Mașină spălat','Boiler','Exterior','Dormitor','Birou'],difMain:'DIF. GENERAL'},
 fr:{app:'Étiquettes tableau',printer:'Imprimante',settings:'Réglages',jobPh:'Nom du chantier (ex. M. Dupont – Bruxelles)',jobName:'Nom du chantier',jobs:'Chantiers',newRow:'+ Nouvelle rangée',printAll:'Tout imprimer',
@@ -734,7 +716,7 @@ fr:{app:'Étiquettes tableau',printer:'Imprimante',settings:'Réglages',jobPh:'N
  notFound:'Imprimante introuvable. Est-elle allumée ?',btOff:'Activez le Bluetooth.',perm:'Autorisez l’accès au Bluetooth.',btBlocked:'Bluetooth bloqué ici. Utilisez l’application Android ou le bouton PNG.',connErr:'Connexion impossible : {0}',
  printing:'Impression {0} ({1}/{2})…',sentRows:'Terminé, {0} {1} envoyée(s). Coupez sur le contour.',sentLabels:'Terminé : {0} étiquettes, une par appareil. Coupez aux repères et collez chacune au-dessus de son appareil.',printErr:'Erreur d’impression : {0}',
  lid:'le couvercle est ouvert',noPaper:'plus de papier',hot:'surchauffe, patientez un peu',rowEmpty:'La rangée est vide.',imgSaved:'Image enregistrée : {0}',saveCancel:'Enregistrement annulé.',imgErr:'Impossible d’enregistrer l’image.',instErr:'L’installation n’a pas fonctionné ici.',
- volt:'+ Tension',voltT:'Tension',voltSub:'Choisissez la tension. La largeur suit le nombre de pôles.',voltOther:'Autre tension',add:'Ajouter',voltHelp:'Le signe × s’obtient aussi avec la lettre x : tapez 3x230V et cela devient 3×230V.',voltAdded:'{0} ajouté sur {1} modules.',poles:'pôles',
+ tooLongPrint:'{0} a {1} modules, plus que les {2} du rail. Raccourcissez la rangée ou augmentez « Modules par rangée » dans les réglages.',
  presets:['Éclairage','Prises','Cuisine','Four','Taque','Salle de bain','Boiler','Lave-linge','Séchoir','Frigo','Hotte','Chambre','Salon','Bureau','Extérieur','Garage','Pompe à chaleur','Borne de recharge','Réserve'],
  demoSubs:['Éclairage','Prises','Cuisine','Four','Taque','Salle de bain','Lave-linge','Boiler','Extérieur','Chambre','Bureau'],difMain:'DIFF. GÉNÉRAL'},
 en:{app:'Panel labels',printer:'Printer',settings:'Settings',jobPh:'Job name (e.g. Mr Smith – Brussels)',jobName:'Job name',jobs:'Jobs',newRow:'+ New row',printAll:'Print all',
@@ -762,7 +744,7 @@ en:{app:'Panel labels',printer:'Printer',settings:'Settings',jobPh:'Job name (e.
  notFound:'Printer not found. Is it switched on?',btOff:'Turn Bluetooth on.',perm:'Please allow Bluetooth access.',btBlocked:'Bluetooth is blocked here. Use the Android app or the PNG button.',connErr:'Could not connect: {0}',
  printing:'Printing {0} ({1}/{2})…',sentRows:'Done, sent {0} {1}. Cut along the outline.',sentLabels:'Done: {0} labels, one per device. Cut at the marks and stick each above its device.',printErr:'Print error: {0}',
  lid:'the lid is open',noPaper:'out of paper',hot:'overheated, wait a moment',rowEmpty:'The row is empty.',imgSaved:'Image saved: {0}',saveCancel:'Save cancelled.',imgErr:'Could not save the image.',instErr:'Installing did not work here.',
- volt:'+ Voltage',voltT:'Voltage',voltSub:'Pick the voltage. The width follows the number of poles.',voltOther:'Other voltage',add:'Add',voltHelp:'You can type × with the letter x: type 3x230V and it becomes 3×230V.',voltAdded:'Added {0} over {1} modules.',poles:'poles',
+ tooLongPrint:'{0} has {1} modules, more than the {2} on the rail. Shorten the row or raise “Modules per row” in Settings.',
  presets:['Lighting','Sockets','Kitchen','Oven','Hob','Bathroom','Water heater','Washing machine','Dryer','Fridge','Hood','Bedroom','Living room','Office','Outdoor','Garage','Heat pump','EV charger','Spare'],
  demoSubs:['Lighting','Sockets','Kitchen','Oven','Hob','Bathroom','Washing machine','Water heater','Outdoor','Bedroom','Office'],difMain:'MAIN RCD'}};
 let LANG=(()=>{try{const l=localStorage.getItem('unifil-et-lang');if(l&&I18N[l])return l}catch(e){}
@@ -877,7 +859,7 @@ function draw(ri){
   const ctx=cv.getContext('2d');ctx.setTransform(dpr,0,0,dpr,0,0);if(its.length)strip(ctx,its,k);
   const rail=row.querySelector('.rail');
   rail.innerHTML=its.map((it,ii)=>it.pad?`<button class="pad" data-pad style="width:${it.m*u-2}px" aria-label="${esc(t('freeMod'))}">+</button>`:
-    `<button class="dev${isVolt(it)?' volt':it.m>=2&&/DIF|RCD|30\s?MA|300\s?MA/i.test(it.t+' '+it.s)?' dif':''}${ed&&ed.ri===ri&&ed.ii===ii?' sel':''}" data-ii="${ii}" style="width:${it.m*u-2}px" aria-label="${esc(it.t||t('empty'))}"><b>${esc(it.t||'·')}</b></button>`).join('');
+    `<button class="dev${it.m>=2&&/DIF|RCD|30\s?MA|300\s?MA/i.test(it.t+' '+it.s)?' dif':''}${ed&&ed.ri===ri&&ed.ii===ii?' sel':''}" data-ii="${ii}" style="width:${it.m*u-2}px" aria-label="${esc(it.t||t('empty'))}"><b>${esc(it.t||'·')}</b></button>`).join('');
   const uu=used(r),inf=row.querySelector('.info');
   inf.textContent=uu>S.mods?`${uu}/${S.mods} ${t('mod')} · ${t('tooLong')}`:`${uu}/${S.mods} ${t('mod')}`;inf.classList.toggle('bad',uu>S.mods);
 }
@@ -895,7 +877,7 @@ function render(){
        <button class="ic" data-a="menu" aria-label="${esc(t('more'))}">⋯</button></div>
      <div class="menu" hidden><button data-a="png">${t('png')}</button><button data-a="up">${t('up')}</button><button data-a="dn">${t('dn')}</button><button data-a="dup">${t('dup')}</button><button data-a="del" class="del">${t('delRow')}</button></div>
      <div class="board"><div class="inner"><canvas class="lab"></canvas><div class="rail"></div></div></div>
-     <div class="adds"><button class="main" data-a="c">${t('circuit')} ${esc(L)}</button><button data-a="d">${t('dif')}</button><button data-a="v">${t('volt')}</button><button data-a="g">${t('gap')}</button><button data-a="q">${t('quick')}</button></div>
+     <div class="adds"><button class="main" data-a="c">${t('circuit')} ${esc(L)}</button><button data-a="d">${t('dif')}</button><button data-a="g">${t('gap')}</button><button data-a="q">${t('quick')}</button></div>
      <div class="quick" hidden><input aria-label="${esc(t('quick'))}" placeholder="${esc(t('difMain'))}/40A:2, A, B, C, -, D"><p>${t('quickHint')}</p></div>`;
     rowsEl.appendChild(d);
     const nm=d.querySelector('.nm');nm.value=r.name;nm.oninput=()=>{r.name=nm.value;save()};
@@ -914,7 +896,6 @@ function render(){
       editItem(ri,+b.dataset.ii)};
     d.querySelector('.adds').onclick=e=>{const b=e.target.closest('button');if(!b)return;const a=b.dataset.a;
       if(a==='q'){const w=d.querySelector('.quick');w.hidden=!w.hidden;if(!w.hidden){syncQuick(ri);q.focus()}return}
-      if(a==='v'){voltRow=ri;sheet('shVolt');return}
       const it=a==='c'?{t:nextLetter(),s:'',m:1}:a==='d'?{t:'DIF. 30mA',s:'40A',m:2}:{t:'',s:'',m:1};
       r.items.push(it);save();render();if(a!=='g')editItem(ri,r.items.length-1)};
     const o=new ResizeObserver(()=>draw(ri));o.observe(d.querySelector('.board'));ros.push(o);
@@ -922,18 +903,7 @@ function render(){
   meta();fxEnable(fxOn);
 }
 
-/* --- tensiune --- */
-const VOLTS=[['230V',2,'1P+N'],['2×230V',2,'2P'],['2×230V+N',3,'2P+N'],['3×230V',3,'3P'],['3×230V+N',4,'3P+N'],['3N×400V',4,'3P+N'],['3×400V',3,'3P'],['400V',2,'2P']];
-const isVolt=it=>!!it.v||/^\s*(\d\s*N?\s*[x×]\s*)?\d{3}\s*V(\s*\+\s*N)?\s*$/i.test(it.t||'');
-const vfix=s=>s.replace(/(\d)\s*[xX*]\s*(\d)/g,'$1×$2').replace(/(\dN)\s*[xX*]\s*/g,'$1×').replace(/\s*\+\s*N/gi,'+N').replace(/v\b/g,'V');
-let voltRow=0;
-$('vGrid').innerHTML=VOLTS.map(([v,m,p],i)=>`<button data-i="${i}"><b>${esc(v)}</b><small>${esc(p)} · ${m} mod</small></button>`).join('');
-function addVolt(text,m){const r=S.rows[voltRow];if(!r||!text)return;r.items.push({t:text,s:'',m,v:1});save();closeSheet();render();say(t('voltAdded',text,m))}
-$('vGrid').onclick=e=>{const b=e.target.closest('button');if(!b)return;const[v,m]=VOLTS[+b.dataset.i];addVolt(v,m)};
-$('vT').oninput=()=>{const p=$('vT').selectionStart,o=$('vT').value,n=vfix(o);if(n!==o){$('vT').value=n;try{$('vT').setSelectionRange(p,p)}catch(e){}}};
-$('vAdd').onclick=()=>{const v=vfix($('vT').value.trim());if(!v){$('vT').focus();return}addVolt(v,+$('vP').value);$('vT').value=''};
 
-/* --- editor aparat --- */
 const chips=()=>{$('eChips').innerHTML=t('presets').map(p=>`<button data-p="${esc(p)}">${esc(p)}</button>`).join('')};
 function editItem(ri,ii){
   ed={ri,ii};const it=S.rows[ri].items[ii];if(!it)return;
@@ -1152,6 +1122,8 @@ async function fxPrint(list){
 async function printRows(list){
   if(bt.busy)return;
   if(!list.some(ri=>S.rows[ri]&&S.rows[ri].items.length)){say(t('nothing'));return}
+  const big=list.find(ri=>S.rows[ri]&&used(S.rows[ri])>S.mods);
+  if(big!=null){say(t('tooLongPrint',S.rows[big].name||t('row'),used(S.rows[big]),S.mods));return}
   if(!bt.wc&&!(await connect()))return;
   fxPrint(list);
 }
