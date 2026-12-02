@@ -160,98 +160,99 @@ code{background:var(--soft);padding:1px 5px;border-radius:5px;font-size:13px;ove
 <body>
 <header class="top"><div class="in">
   <div class="logo" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24"><path d="M13.5 2 5 13.2h5.6L9.4 22 19 10.3h-5.7z" fill="#fff"/></svg></div>
-  <div class="brand"><b>Unifil<span>by VerTech</span></b><small>Etichete tablou</small></div>
-  <button class="pill" id="pp" aria-label="Imprimantă"><i></i><span id="ppt">Imprimantă</span></button>
-  <button class="ic ghost" id="setBtn" aria-label="Setări"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
+  <div class="brand"><b>Unifil<span>by VerTech</span></b><small data-i18n="app">Etichete tablou</small></div>
+  <button class="pill" id="pp" data-i18n-aria="printer" aria-label="Imprimantă"><i></i><span id="ppt">Imprimantă</span></button>
+  <button class="ic ghost" id="setBtn" data-i18n-aria="settings" aria-label="Setări"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
 </div></header>
 
 <main class="wrap">
-  <div class="job"><input id="jobName" placeholder="Nume lucrare (ex. Dl. Popescu – Bruxelles)" aria-label="Nume lucrare"><button id="jobsBtn">Lucrări</button></div>
+  <div class="job"><input id="jobName" data-i18n-ph="jobPh" placeholder="Nume lucrare (ex. Dl. Popescu – Bruxelles)" data-i18n-aria="jobName" aria-label="Nume lucrare"><button id="jobsBtn" data-i18n="jobs">Lucrări</button></div>
   <p class="meta" id="meta"></p>
   <div id="rows"></div>
-  <button class="newrow" id="addRow">+ Rând nou</button>
+  <button class="newrow" id="addRow" data-i18n="newRow">+ Rând nou</button>
 </main>
 
 <nav class="bottom"><div class="in">
   <button class="sec" id="pdf"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>PDF</button>
-  <button class="pri" id="printAll"><span>Imprimă tot</span><small id="paSub">pe bandă</small></button>
+  <button class="pri" id="printAll"><span data-i18n="printAll">Imprimă tot</span><small id="paSub"></small></button>
 </div></nav>
 
 <div class="back" id="back"></div>
 
 <!-- editor aparat -->
-<section class="sheet" id="shEdit" aria-label="Aparat">
-  <div class="grab"></div><button class="ic ghost x" data-close aria-label="Închide">✕</button>
-  <h2>Aparat</h2><p class="sub" id="ePos"></p>
-  <label class="fld"><span>Text mare</span><input id="eT" placeholder="ex. A sau DIF. GENERAL" autocomplete="off"></label>
-  <label class="fld"><span>Text mic (dedesubt)</span><input id="eS" placeholder="ex. Prize bucătărie" autocomplete="off"></label>
+<section class="sheet" id="shEdit" data-i18n-aria="device" aria-label="Aparat">
+  <div class="grab"></div><button class="ic ghost x" data-close data-i18n-aria="close" aria-label="Închide">✕</button>
+  <h2 data-i18n="device">Aparat</h2><p class="sub" id="ePos"></p>
+  <label class="fld"><span data-i18n="bigText">Text mare</span><input id="eT" data-i18n-ph="bigPh" placeholder="ex. A sau DIF. GENERAL" autocomplete="off"></label>
+  <label class="fld"><span data-i18n="smallText">Text mic (dedesubt)</span><input id="eS" data-i18n-ph="smallPh" placeholder="ex. Prize bucătărie" autocomplete="off"></label>
   <div class="chips" id="eChips"></div>
-  <h3>Lățime</h3>
-  <div class="step"><button id="eMm" aria-label="Mai îngust">−</button><b id="eM">1 mod</b><button id="eMp" aria-label="Mai lat">+</button><span class="info" id="eMmm"></span></div>
-  <div class="acts"><button id="eL">◀ Mută</button><button id="eR">Mută ▶</button><button id="eDel" class="del">Șterge</button></div>
-  <button class="pri done" data-close>Gata</button>
+  <h3 data-i18n="width">Lățime</h3>
+  <div class="step"><button id="eMm" data-i18n-aria="narrower" aria-label="Mai îngust">−</button><b id="eM">1 mod</b><button id="eMp" data-i18n-aria="wider" aria-label="Mai lat">+</button><span class="info" id="eMmm"></span></div>
+  <div class="acts"><button id="eL" data-i18n="moveL">◀ Mută</button><button id="eR" data-i18n="moveR">Mută ▶</button><button id="eDel" class="del" data-i18n="del">Șterge</button></div>
+  <button class="pri done" data-close data-i18n="done">Gata</button>
 </section>
 
 <!-- imprimantă -->
-<section class="sheet" id="shPrn" aria-label="Imprimantă">
-  <div class="grab"></div><button class="ic ghost x" data-close aria-label="Închide">✕</button>
-  <h2>Imprimantă</h2><p class="sub" id="fxs">Neconectată</p>
-  <label class="fld"><span>Model</span><select id="fxModel"><option value="p12">Phomemo P12 (bandă continuă)</option><option value="fichero">Fichero D11s (Action)</option></select></label>
+<section class="sheet" id="shPrn" data-i18n-aria="printer" aria-label="Imprimantă">
+  <div class="grab"></div><button class="ic ghost x" data-close data-i18n-aria="close" aria-label="Închide">✕</button>
+  <h2 data-i18n="printer">Imprimantă</h2><p class="sub" id="fxs">Neconectată</p>
+  <label class="fld"><span data-i18n="model">Model</span><select id="fxModel"><option value="p12" data-i18n="mP12">Phomemo P12 (bandă continuă)</option><option value="fichero">Fichero D11s (Action)</option></select></label>
   <button class="pri done" id="fxCon" style="margin:0 0 6px">Conectează</button>
-  <h3>Reglaje</h3>
-  <label class="fld" id="p12FeedW"><span>Avans la final (mm)</span><input id="p12Feed" type="number" min="0" max="40" step="1" value="10"><small>Cât iese banda după text, ca s-o poți rupe.</small></label>
-  <label class="fld" id="fxPaperW"><span>Hârtie în rolă</span><select id="fxPaper"><option value="0">Etichete separate (cu spații)</option><option value="2">Continuă (fără spații)</option><option value="1">Cu semn negru</option></select></label>
+  <h3 data-i18n="adjust">Reglaje</h3>
+  <label class="fld" id="p12FeedW"><span data-i18n="feed">Avans la final (mm)</span><input id="p12Feed" type="number" min="0" max="40" step="1" value="10"><small data-i18n="feedHint">Cât iese banda după text, ca s-o poți rupe.</small></label>
+  <label class="fld" id="fxPaperW"><span data-i18n="rollPaper">Hârtie în rolă</span><select id="fxPaper"><option value="0" data-i18n="pGap">Etichete separate (cu spații)</option><option value="2" data-i18n="pCont">Continuă (fără spații)</option><option value="1" data-i18n="pBlack">Cu semn negru</option></select></label>
   <div class="two">
-    <label class="fld" id="fxDenW"><span>Intensitate</span><select id="fxDen"><option value="0">Deschisă</option><option value="1">Medie</option><option value="2">Închisă</option></select></label>
-    <label class="fld" id="fxLenW"><span>Lungime etichetă (mm)</span><input id="fxLen" type="number" min="10" max="100" step="0.5" value="29"></label>
+    <label class="fld" id="fxDenW"><span data-i18n="density">Intensitate</span><select id="fxDen"><option value="0" data-i18n="dLight">Deschisă</option><option value="1" data-i18n="dMed">Medie</option><option value="2" data-i18n="dDark">Închisă</option></select></label>
+    <label class="fld" id="fxLenW"><span data-i18n="labLen">Lungime etichetă (mm)</span><input id="fxLen" type="number" min="10" max="100" step="0.5" value="29"></label>
   </div>
-  <label class="fld" id="fxOffW"><span>Deplasare text (mm)</span><input id="fxOff" type="number" min="-10" max="10" step="0.5" value="0"></label>
-  <label class="chk"><input id="fxFlip" type="checkbox" checked>Începe cu primul aparat (direcția textului)</label>
-  <p class="help">Bluetooth și Locația trebuie să fie pornite. Pe P12 fiecare rând iese întreg, pe bandă continuă. Pe Fichero cu etichete separate iese câte o etichetă pe aparat.</p>
+  <label class="fld" id="fxOffW"><span data-i18n="offset">Deplasare text (mm)</span><input id="fxOff" type="number" min="-10" max="10" step="0.5" value="0"></label>
+  <label class="chk"><input id="fxFlip" type="checkbox" checked><span data-i18n="flip">Începe cu primul aparat (direcția textului)</span></label>
+  <p class="help" data-i18n="prnHelp">Bluetooth și Locația trebuie să fie pornite. Pe P12 fiecare rând iese întreg, pe bandă continuă. Pe Fichero cu etichete separate iese câte o etichetă pe aparat.</p>
 </section>
 
 <!-- setări -->
-<section class="sheet" id="shSet" aria-label="Setări">
-  <div class="grab"></div><button class="ic ghost x" data-close aria-label="Închide">✕</button>
-  <h2>Setări</h2><p class="sub">Se aplică tuturor lucrărilor.</p>
-  <h3>Potrivire pe siguranțe</h3>
-  <label class="fld"><span>Lățime modul (mm)</span><input id="modW" type="number" min="5" max="40" step="0.1"><small>Lățimea unei căsuțe pentru un aparat de 1 modul. Standard 17,5; multe siguranțe au 18.</small></label>
+<section class="sheet" id="shSet" data-i18n-aria="settings" aria-label="Setări">
+  <div class="grab"></div><button class="ic ghost x" data-close data-i18n-aria="close" aria-label="Închide">✕</button>
+  <h2 data-i18n="settings">Setări</h2><p class="sub" data-i18n="setSub">Se aplică tuturor lucrărilor.</p>
+  <label class="fld"><span>Limbă · Langue · Language</span><select id="lang"><option value="ro">Română</option><option value="fr">Français</option><option value="en">English</option></select></label>
+  <h3 data-i18n="fitting">Potrivire pe siguranțe</h3>
+  <label class="fld"><span data-i18n="modW">Lățime modul (mm)</span><input id="modW" type="number" min="5" max="40" step="0.1"><small data-i18n="modWHint">Lățimea unei căsuțe pentru un aparat de 1 modul. Standard 17,5; multe siguranțe au 18.</small></label>
   <div class="cal">
-    <p><b>Calibrare automată.</b> Pune banda peste siguranțe, cu prima linie pe prima margine, și spune ce vezi la capăt:</p>
+    <p data-i18n-html="calIntro"><b>Calibrare automată.</b> Pune banda peste siguranțe, cu prima linie pe prima margine, și spune ce vezi la capăt:</p>
     <div class="r">
-      <label><span>Liniile fug spre</span><select id="calDir"><option value="1">stânga</option><option value="-1">dreapta</option></select></label>
-      <label><span>după (module)</span><input id="calN" type="number" min="1" max="60" value="7"></label>
-      <label><span>cu (mm)</span><input id="calMm" type="number" min="0" max="30" step="0.5" value="3"></label>
+      <label><span data-i18n="calDir">Liniile fug spre</span><select id="calDir"><option value="1" data-i18n="left">stânga</option><option value="-1" data-i18n="right">dreapta</option></select></label>
+      <label><span data-i18n="calN">după (module)</span><input id="calN" type="number" min="1" max="60" value="7"></label>
+      <label><span data-i18n="calMm">cu (mm)</span><input id="calMm" type="number" min="0" max="30" step="0.5" value="3"></label>
     </div>
-    <button id="calGo" style="margin-top:10px;width:100%">Corectează lățimea</button>
+    <button id="calGo" style="margin-top:10px;width:100%" data-i18n="calGo">Corectează lățimea</button>
   </div>
   <div class="two" style="margin-top:12px">
-    <label class="fld"><span>Înălțime bandă (mm)</span><input id="h" type="number" min="5" max="40" step="0.5"></label>
-    <label class="fld"><span>Module pe rând</span><input id="mods" type="number" min="1" max="40" step="1"></label>
+    <label class="fld"><span data-i18n="height">Înălțime bandă (mm)</span><input id="h" type="number" min="5" max="40" step="0.5"></label>
+    <label class="fld"><span data-i18n="mods">Module pe rând</span><input id="mods" type="number" min="1" max="40" step="1"></label>
   </div>
-  <label class="chk"><input id="fill" type="checkbox">Completează rândul cu module goale</label>
-  <label class="chk"><input id="upper" type="checkbox">Scrie cu MAJUSCULE</label>
-  <h3>PDF pe foaie</h3>
+  <label class="chk"><input id="fill" type="checkbox"><span data-i18n="fill">Completează rândul cu module goale</span></label>
+  <label class="chk"><input id="upper" type="checkbox"><span data-i18n="upper">Scrie cu MAJUSCULE</span></label>
+  <h3 data-i18n="pdfSheet">PDF pe foaie</h3>
   <div class="two">
-    <label class="fld"><span>Hârtie</span><select id="paper"><option value="a4">A4</option><option value="a3">A3</option></select></label>
-    <label class="fld"><span>Linia test a ieșit (mm)</span><input id="cal" type="number" min="80" max="120" step="0.1"></label>
+    <label class="fld"><span data-i18n="paper">Hârtie</span><select id="paper"><option value="a4">A4</option><option value="a3">A3</option></select></label>
+    <label class="fld"><span data-i18n="calLine">Linia test a ieșit (mm)</span><input id="cal" type="number" min="80" max="120" step="0.1"></label>
   </div>
-  <h3>Ajutor</h3>
+  <h3 data-i18n="help">Ajutor</h3>
   <ul class="help">
-    <li>Apasă pe o siguranță ca s-o modifici. Căsuțele punctate sunt module libere: apasă pe ele ca să adaugi un circuit.</li>
-    <li>Scriere rapidă: <code>DIF. GENERAL/40A 300mA:2, A, B, -, C</code> — după <code>/</code> textul mic, după <code>:</code> nr. de module, <code>-</code> = modul gol.</li>
-    <li>PDF: imprimă la 100% / dimensiune reală și verifică linia de test de 100 mm.</li>
+    <li data-i18n="help1">Apasă pe o siguranță ca s-o modifici. Căsuțele punctate sunt module libere: apasă pe ele ca să adaugi un circuit.</li>
+    <li data-i18n-html="help2">Scriere rapidă: <code>DIF. GENERAL/40A 300mA:2, A, B, -, C</code> — după <code>/</code> textul mic, după <code>:</code> nr. de module, <code>-</code> = modul gol.</li>
+    <li data-i18n="help3">PDF: imprimă la 100% / dimensiune reală și verifică linia de test de 100 mm.</li>
   </ul>
-  <div class="two" style="margin-top:10px"><button id="demo">Pune exemplul</button><button id="reset">Golește lucrarea</button></div>
+  <div class="two" style="margin-top:10px"><button id="demo" data-i18n="demo">Pune exemplul</button><button id="reset" data-i18n="reset">Golește lucrarea</button></div>
   
-  <p class="help" style="text-align:center;margin-top:16px">Unifil by VerTech · Etichete tablou</p>
+  <p class="help" style="text-align:center;margin-top:16px">Unifil by VerTech · <span data-i18n="app">Etichete tablou</span></p>
 </section>
 
 <!-- lucrări -->
-<section class="sheet" id="shJobs" aria-label="Lucrări">
-  <div class="grab"></div><button class="ic ghost x" data-close aria-label="Închide">✕</button>
-  <h2>Lucrări</h2><p class="sub">Fiecare tablou se salvează separat, pe telefonul ăsta.</p>
-  <button class="pri done" id="jobNew" style="margin:0 0 12px">+ Lucrare nouă</button>
+<section class="sheet" id="shJobs" data-i18n-aria="jobs" aria-label="Lucrări">
+  <div class="grab"></div><button class="ic ghost x" data-close data-i18n-aria="close" aria-label="Închide">✕</button>
+  <h2 data-i18n="jobs">Lucrări</h2><p class="sub" data-i18n="jobsSub">Fiecare tablou se salvează separat, pe telefonul ăsta.</p>
+  <button class="pri done" id="jobNew" style="margin:0 0 12px" data-i18n="jobNew">+ Lucrare nouă</button>
   <div class="jobs" id="jobList"></div>
 </section>
 
@@ -660,13 +661,109 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
 {
 const $=id=>document.getElementById(id);
 const FONT='"Barlow Condensed", "Arial Narrow", sans-serif';
+/* --- limbi --- */
+const I18N={
+ro:{app:'Etichete tablou',printer:'Imprimantă',settings:'Setări',jobPh:'Nume lucrare (ex. Dl. Popescu – Bruxelles)',jobName:'Nume lucrare',jobs:'Lucrări',newRow:'+ Rând nou',printAll:'Imprimă tot',
+ device:'Aparat',close:'Închide',bigText:'Text mare',bigPh:'ex. A sau DIF. GENERAL',smallText:'Text mic (dedesubt)',smallPh:'ex. Prize bucătărie',width:'Lățime',narrower:'Mai îngust',wider:'Mai lat',moveL:'◀ Mută',moveR:'Mută ▶',del:'Șterge',done:'Gata',
+ model:'Model',mP12:'Phomemo P12 (bandă continuă)',adjust:'Reglaje',feed:'Avans la final (mm)',feedHint:'Cât iese banda după text, ca s-o poți rupe.',rollPaper:'Hârtie în rolă',pGap:'Etichete separate (cu spații)',pCont:'Continuă (fără spații)',pBlack:'Cu semn negru',
+ density:'Intensitate',dLight:'Deschisă',dMed:'Medie',dDark:'Închisă',labLen:'Lungime etichetă (mm)',offset:'Deplasare text (mm)',flip:'Începe cu primul aparat (direcția textului)',
+ prnHelp:'Bluetooth și Locația trebuie să fie pornite. Pe P12 fiecare rând iese întreg, pe bandă continuă. Pe Fichero cu etichete separate iese câte o etichetă pe aparat.',
+ setSub:'Se aplică tuturor lucrărilor.',fitting:'Potrivire pe siguranțe',modW:'Lățime modul (mm)',modWHint:'Lățimea unei căsuțe pentru un aparat de 1 modul. Standard 17,5; multe siguranțe au 18.',
+ calIntro:'<b>Calibrare automată.</b> Pune banda peste siguranțe, cu prima linie pe prima margine, și spune ce vezi la capăt:',calDir:'Liniile fug spre',left:'stânga',right:'dreapta',calN:'după (module)',calMm:'cu (mm)',calGo:'Corectează lățimea',
+ height:'Înălțime bandă (mm)',mods:'Module pe rând',fill:'Completează rândul cu module goale',upper:'Scrie cu MAJUSCULE',pdfSheet:'PDF pe foaie',paper:'Hârtie',calLine:'Linia test a ieșit (mm)',help:'Ajutor',
+ help1:'Apasă pe o siguranță ca s-o modifici. Căsuțele punctate sunt module libere: apasă pe ele ca să adaugi un circuit.',
+ help2:'Scriere rapidă: <code>DIF. GENERAL/40A 300mA:2, A, B, -, C</code> — după <code>/</code> textul mic, după <code>:</code> nr. de module, <code>-</code> = modul gol.',
+ help3:'PDF: imprimă la 100% / dimensiune reală și verifică linia de test de 100 mm.',demo:'Pune exemplul',reset:'Golește lucrarea',install:'Instalează ca aplicație',installed:'Instalată ✓',
+ jobsSub:'Fiecare tablou se salvează separat, pe telefonul ăsta.',jobNew:'+ Lucrare nouă',
+ row:'Rândul',rowAria:'Nume rând',printRow:'Imprimă rândul',more:'Mai multe',png:'Salvează PNG',up:'▲ Mută sus',dn:'▼ Mută jos',dup:'Duplică',delRow:'Șterge rândul',sure:'Sigur? Apasă iar',sureShort:'Sigur?',
+ circuit:'+ Circuit',dif:'+ Diferențial',gap:'+ Gol',quick:'✎ Scriere rapidă',quickHint:'Virgulă între aparate · <b>/</b> text mic · <b>:2</b> = 2 module · <b>-</b> = gol',
+ freeMod:'Modul liber: adaugă circuit',empty:'gol',tooLong:'prea lung',mod:'mod',module1:'modul',moduleN:'module',
+ meta:'{0} · {1} aparate · modul {2} mm · bandă {3} mm',rows1:'rând',rowsN:'rânduri',pos:'{0} · poziția {1} din {2}',
+ rowDeleted:'Rând șters',devDeleted:'Aparat șters',copy:' (copie)',calDone:'Lățime modul: {0} mm. Imprimă un rând de probă.',
+ noName:'Fără nume',open:'Deschide',opened:'Deschisă',keepOne:'Trebuie să rămână cel puțin o lucrare.',job:'Lucrare',myJob:'Lucrarea mea',example:'Exemplu',
+ pdfGen:'Se generează PDF-ul…',pdfReady:'PDF gata. Imprimă la 100%.',pdfSaved:'PDF salvat. Imprimă la 100%.',ok:'Gata.',nothing:'Nu e nimic de imprimat.',dlCancel:'Descărcare anulată.',pdfErr:'Nu s-a putut face PDF-ul ({0}).',
+ pdfTest:'Linie de test: trebuie sa masoare exact 100 mm. Imprima la 100% / dimensiune reala.',piece:'bucata',
+ notConn:'Neconectată',connect:'Conectează',disconnect:'Deconectează',connected:'Conectată',onPrinter:'pe {0}',connectPrn:'conectează imprimanta',
+ noBt:'Browserul ăsta nu are Bluetooth pentru pagini. Folosește aplicația Android sau Chrome.',searching:'Caut imprimanta…',lost:'Imprimanta s-a deconectat',battery:'baterie',
+ notFound:'N-am găsit imprimanta. E pornită?',btOff:'Pornește Bluetooth-ul.',perm:'Trebuie să dai voie la Bluetooth.',btBlocked:'Bluetooth e blocat aici. Folosește aplicația Android sau butonul PNG.',connErr:'Nu m-am putut conecta: {0}',
+ printing:'Imprim {0} ({1}/{2})…',sentRows:'Gata, am trimis {0} {1}. Taie pe contur.',sentLabels:'Gata: {0} etichete, câte una pe aparat. Taie la semne și lipește fiecare deasupra aparatului ei.',printErr:'Eroare la imprimare: {0}',
+ lid:'capacul e deschis',noPaper:'nu are hârtie',hot:'s-a încălzit, așteaptă puțin',rowEmpty:'Rândul e gol.',imgSaved:'Imagine salvată: {0}',saveCancel:'Salvare anulată.',imgErr:'Nu s-a putut salva imaginea.',instErr:'Instalarea nu a mers aici.',
+ presets:['Iluminat','Prize','Bucătărie','Cuptor','Plită','Baie','Boiler','Mașină spălat','Uscător','Frigider','Hotă','Dormitor','Living','Birou','Exterior','Garaj','Pompă căldură','Încărcare auto','Rezervă'],
+ demoSubs:['Iluminat','Prize','Bucătărie','Cuptor','Plită','Baie','Mașină spălat','Boiler','Exterior','Dormitor','Birou'],difMain:'DIF. GENERAL'},
+fr:{app:'Étiquettes tableau',printer:'Imprimante',settings:'Réglages',jobPh:'Nom du chantier (ex. M. Dupont – Bruxelles)',jobName:'Nom du chantier',jobs:'Chantiers',newRow:'+ Nouvelle rangée',printAll:'Tout imprimer',
+ device:'Appareil',close:'Fermer',bigText:'Texte principal',bigPh:'ex. A ou DIFF. GÉNÉRAL',smallText:'Petit texte (dessous)',smallPh:'ex. Prises cuisine',width:'Largeur',narrower:'Plus étroit',wider:'Plus large',moveL:'◀ Déplacer',moveR:'Déplacer ▶',del:'Supprimer',done:'Terminé',
+ model:'Modèle',mP12:'Phomemo P12 (ruban continu)',adjust:'Réglages',feed:'Avance finale (mm)',feedHint:'Longueur de ruban après le texte, pour pouvoir le déchirer.',rollPaper:'Papier du rouleau',pGap:'Étiquettes séparées (avec espaces)',pCont:'Continu (sans espaces)',pBlack:'Avec marque noire',
+ density:'Intensité',dLight:'Claire',dMed:'Moyenne',dDark:'Foncée',labLen:'Longueur étiquette (mm)',offset:'Décalage du texte (mm)',flip:'Commencer par le premier appareil (sens du texte)',
+ prnHelp:'Le Bluetooth et la localisation doivent être activés. Sur la P12, chaque rangée sort en entier, sur ruban continu. Sur la Fichero avec étiquettes séparées, une étiquette sort par appareil.',
+ setSub:'S’applique à tous les chantiers.',fitting:'Ajustement aux disjoncteurs',modW:'Largeur module (mm)',modWHint:'Largeur d’une case pour un appareil de 1 module. Standard 17,5 ; beaucoup de disjoncteurs font 18.',
+ calIntro:'<b>Calibrage automatique.</b> Posez le ruban sur les disjoncteurs, la première ligne sur le premier bord, et indiquez ce que vous voyez au bout :',calDir:'Les lignes dérivent vers',left:'la gauche',right:'la droite',calN:'après (modules)',calMm:'de (mm)',calGo:'Corriger la largeur',
+ height:'Hauteur du ruban (mm)',mods:'Modules par rangée',fill:'Compléter la rangée avec des modules vides',upper:'Écrire en MAJUSCULES',pdfSheet:'PDF sur feuille',paper:'Papier',calLine:'La ligne test mesure (mm)',help:'Aide',
+ help1:'Touchez un disjoncteur pour le modifier. Les cases en pointillés sont des modules libres : touchez-les pour ajouter un circuit.',
+ help2:'Saisie rapide : <code>DIFF. GÉNÉRAL/40A 300mA:2, A, B, -, C</code> — après <code>/</code> le petit texte, après <code>:</code> le nombre de modules, <code>-</code> = module vide.',
+ help3:'PDF : imprimez à 100 % / taille réelle et vérifiez la ligne test de 100 mm.',demo:'Mettre l’exemple',reset:'Vider le chantier',install:'Installer comme application',installed:'Installée ✓',
+ jobsSub:'Chaque tableau est enregistré séparément, sur ce téléphone.',jobNew:'+ Nouveau chantier',
+ row:'Rangée',rowAria:'Nom de la rangée',printRow:'Imprimer la rangée',more:'Plus',png:'Enregistrer PNG',up:'▲ Monter',dn:'▼ Descendre',dup:'Dupliquer',delRow:'Supprimer la rangée',sure:'Sûr ? Appuyez encore',sureShort:'Sûr ?',
+ circuit:'+ Circuit',dif:'+ Différentiel',gap:'+ Vide',quick:'✎ Saisie rapide',quickHint:'Virgule entre appareils · <b>/</b> petit texte · <b>:2</b> = 2 modules · <b>-</b> = vide',
+ freeMod:'Module libre : ajouter un circuit',empty:'vide',tooLong:'trop long',mod:'mod',module1:'module',moduleN:'modules',
+ meta:'{0} · {1} appareils · module {2} mm · ruban {3} mm',rows1:'rangée',rowsN:'rangées',pos:'{0} · position {1} sur {2}',
+ rowDeleted:'Rangée supprimée',devDeleted:'Appareil supprimé',copy:' (copie)',calDone:'Largeur module : {0} mm. Imprimez une rangée d’essai.',
+ noName:'Sans nom',open:'Ouvrir',opened:'Ouvert',keepOne:'Il doit rester au moins un chantier.',job:'Chantier',myJob:'Mon chantier',example:'Exemple',
+ pdfGen:'Création du PDF…',pdfReady:'PDF prêt. Imprimez à 100 %.',pdfSaved:'PDF enregistré. Imprimez à 100 %.',ok:'Terminé.',nothing:'Rien à imprimer.',dlCancel:'Téléchargement annulé.',pdfErr:'Impossible de créer le PDF ({0}).',
+ pdfTest:'Ligne test : elle doit mesurer exactement 100 mm. Imprimer a 100 % / taille reelle.',piece:'morceau',
+ notConn:'Non connectée',connect:'Connecter',disconnect:'Déconnecter',connected:'Connectée',onPrinter:'sur {0}',connectPrn:'connecter l’imprimante',
+ noBt:'Ce navigateur n’a pas le Bluetooth pour les pages. Utilisez l’application Android ou Chrome.',searching:'Recherche de l’imprimante…',lost:'L’imprimante s’est déconnectée',battery:'batterie',
+ notFound:'Imprimante introuvable. Est-elle allumée ?',btOff:'Activez le Bluetooth.',perm:'Autorisez l’accès au Bluetooth.',btBlocked:'Bluetooth bloqué ici. Utilisez l’application Android ou le bouton PNG.',connErr:'Connexion impossible : {0}',
+ printing:'Impression {0} ({1}/{2})…',sentRows:'Terminé, {0} {1} envoyée(s). Coupez sur le contour.',sentLabels:'Terminé : {0} étiquettes, une par appareil. Coupez aux repères et collez chacune au-dessus de son appareil.',printErr:'Erreur d’impression : {0}',
+ lid:'le couvercle est ouvert',noPaper:'plus de papier',hot:'surchauffe, patientez un peu',rowEmpty:'La rangée est vide.',imgSaved:'Image enregistrée : {0}',saveCancel:'Enregistrement annulé.',imgErr:'Impossible d’enregistrer l’image.',instErr:'L’installation n’a pas fonctionné ici.',
+ presets:['Éclairage','Prises','Cuisine','Four','Taque','Salle de bain','Boiler','Lave-linge','Séchoir','Frigo','Hotte','Chambre','Salon','Bureau','Extérieur','Garage','Pompe à chaleur','Borne de recharge','Réserve'],
+ demoSubs:['Éclairage','Prises','Cuisine','Four','Taque','Salle de bain','Lave-linge','Boiler','Extérieur','Chambre','Bureau'],difMain:'DIFF. GÉNÉRAL'},
+en:{app:'Panel labels',printer:'Printer',settings:'Settings',jobPh:'Job name (e.g. Mr Smith – Brussels)',jobName:'Job name',jobs:'Jobs',newRow:'+ New row',printAll:'Print all',
+ device:'Device',close:'Close',bigText:'Main text',bigPh:'e.g. A or MAIN RCD',smallText:'Small text (below)',smallPh:'e.g. Kitchen sockets',width:'Width',narrower:'Narrower',wider:'Wider',moveL:'◀ Move',moveR:'Move ▶',del:'Delete',done:'Done',
+ model:'Model',mP12:'Phomemo P12 (continuous tape)',adjust:'Adjustments',feed:'Final feed (mm)',feedHint:'How much tape comes out after the text, so you can tear it.',rollPaper:'Roll paper',pGap:'Separate labels (with gaps)',pCont:'Continuous (no gaps)',pBlack:'With black mark',
+ density:'Density',dLight:'Light',dMed:'Medium',dDark:'Dark',labLen:'Label length (mm)',offset:'Text offset (mm)',flip:'Start with the first device (text direction)',
+ prnHelp:'Bluetooth and Location must be on. On the P12 each row prints whole, on continuous tape. On the Fichero with separate labels, one label prints per device.',
+ setSub:'Applies to all jobs.',fitting:'Fit to breakers',modW:'Module width (mm)',modWHint:'Width of one box for a 1-module device. Standard 17.5; many breakers are 18.',
+ calIntro:'<b>Automatic calibration.</b> Lay the tape over the breakers, first line on the first edge, and tell what you see at the end:',calDir:'Lines drift to the',left:'left',right:'right',calN:'after (modules)',calMm:'by (mm)',calGo:'Correct the width',
+ height:'Tape height (mm)',mods:'Modules per row',fill:'Fill the row with empty modules',upper:'Write in CAPITALS',pdfSheet:'PDF on paper',paper:'Paper',calLine:'Test line measured (mm)',help:'Help',
+ help1:'Tap a breaker to edit it. Dashed boxes are free modules: tap them to add a circuit.',
+ help2:'Quick entry: <code>MAIN RCD/40A 300mA:2, A, B, -, C</code> — after <code>/</code> the small text, after <code>:</code> the number of modules, <code>-</code> = empty module.',
+ help3:'PDF: print at 100% / actual size and check the 100 mm test line.',demo:'Load the example',reset:'Clear this job',install:'Install as app',installed:'Installed ✓',
+ jobsSub:'Each panel is saved separately, on this phone.',jobNew:'+ New job',
+ row:'Row',rowAria:'Row name',printRow:'Print row',more:'More',png:'Save PNG',up:'▲ Move up',dn:'▼ Move down',dup:'Duplicate',delRow:'Delete row',sure:'Sure? Tap again',sureShort:'Sure?',
+ circuit:'+ Circuit',dif:'+ RCD',gap:'+ Gap',quick:'✎ Quick entry',quickHint:'Comma between devices · <b>/</b> small text · <b>:2</b> = 2 modules · <b>-</b> = gap',
+ freeMod:'Free module: add circuit',empty:'empty',tooLong:'too long',mod:'mod',module1:'module',moduleN:'modules',
+ meta:'{0} · {1} devices · module {2} mm · tape {3} mm',rows1:'row',rowsN:'rows',pos:'{0} · position {1} of {2}',
+ rowDeleted:'Row deleted',devDeleted:'Device deleted',copy:' (copy)',calDone:'Module width: {0} mm. Print a test row.',
+ noName:'Untitled',open:'Open',opened:'Open now',keepOne:'At least one job must remain.',job:'Job',myJob:'My job',example:'Example',
+ pdfGen:'Creating PDF…',pdfReady:'PDF ready. Print at 100%.',pdfSaved:'PDF saved. Print at 100%.',ok:'Done.',nothing:'Nothing to print.',dlCancel:'Download cancelled.',pdfErr:'Could not create the PDF ({0}).',
+ pdfTest:'Test line: must measure exactly 100 mm. Print at 100% / actual size.',piece:'piece',
+ notConn:'Not connected',connect:'Connect',disconnect:'Disconnect',connected:'Connected',onPrinter:'on {0}',connectPrn:'connect the printer',
+ noBt:'This browser has no Bluetooth for web pages. Use the Android app or Chrome.',searching:'Looking for the printer…',lost:'Printer disconnected',battery:'battery',
+ notFound:'Printer not found. Is it switched on?',btOff:'Turn Bluetooth on.',perm:'Please allow Bluetooth access.',btBlocked:'Bluetooth is blocked here. Use the Android app or the PNG button.',connErr:'Could not connect: {0}',
+ printing:'Printing {0} ({1}/{2})…',sentRows:'Done, sent {0} {1}. Cut along the outline.',sentLabels:'Done: {0} labels, one per device. Cut at the marks and stick each above its device.',printErr:'Print error: {0}',
+ lid:'the lid is open',noPaper:'out of paper',hot:'overheated, wait a moment',rowEmpty:'The row is empty.',imgSaved:'Image saved: {0}',saveCancel:'Save cancelled.',imgErr:'Could not save the image.',instErr:'Installing did not work here.',
+ presets:['Lighting','Sockets','Kitchen','Oven','Hob','Bathroom','Water heater','Washing machine','Dryer','Fridge','Hood','Bedroom','Living room','Office','Outdoor','Garage','Heat pump','EV charger','Spare'],
+ demoSubs:['Lighting','Sockets','Kitchen','Oven','Hob','Bathroom','Washing machine','Water heater','Outdoor','Bedroom','Office'],difMain:'MAIN RCD'}};
+let LANG=(()=>{try{const l=localStorage.getItem('unifil-et-lang');if(l&&I18N[l])return l}catch(e){}
+  const n=(navigator.language||'ro').slice(0,2).toLowerCase();return I18N[n]?n:(n==='nl'||n==='de'?'fr':'en')})();
+const t=(k,...a)=>{let s=I18N[LANG][k];if(s==null)s=I18N.ro[k];if(s==null)return k;if(typeof s!=='string')return s;a.forEach((v,i)=>{s=s.split('{'+i+'}').join(v)});return s};
+const num=v=>LANG==='en'?String(v):String(v).replace('.',',');
+const demoRows=()=>{const d=t('demoSubs'),R=t('row');return[
+ {name:R+' 1',items:[{t:t('difMain'),s:'40A 300mA',m:2},{t:'A',s:d[0],m:1},{t:'B',s:d[1],m:1},{t:'C',s:d[2],m:1},{t:'D',s:d[3],m:1},{t:'E',s:d[4],m:1}]},
+ {name:R+' 2',items:[{t:'DIF. 30mA',s:'40A',m:2},{t:'F',s:d[5],m:1},{t:'G',s:d[6],m:1},{t:'H',s:d[7],m:1},{t:'',s:'',m:1},{t:'I',s:d[8],m:1}]},
+ {name:R+' 3',items:[{t:'DIF. 30mA',s:'40A',m:2},{t:'J',s:d[9],m:1},{t:'K',s:d[10],m:1}]}]};
+function applyLang(){
+  document.documentElement.lang=LANG;
+  document.querySelectorAll('[data-i18n]').forEach(e=>{e.textContent=t(e.dataset.i18n)});
+  document.querySelectorAll('[data-i18n-html]').forEach(e=>{e.innerHTML=t(e.dataset.i18nHtml)});
+  document.querySelectorAll('[data-i18n-ph]').forEach(e=>{e.placeholder=t(e.dataset.i18nPh)});
+  document.querySelectorAll('[data-i18n-aria]').forEach(e=>{e.setAttribute('aria-label',t(e.dataset.i18nAria))});
+  const ib=$('inst');if(ib&&!ib.dataset.done)ib.textContent=t('install');
+}
+
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const DEMO_ROWS=[
- {name:'Rândul 1',items:[{t:'DIF. GENERAL',s:'40A 300mA',m:2},{t:'A',s:'Iluminat',m:1},{t:'B',s:'Prize',m:1},{t:'C',s:'Bucătărie',m:1},{t:'D',s:'Cuptor',m:1},{t:'E',s:'Plită',m:1}]},
- {name:'Rândul 2',items:[{t:'DIF. 30mA',s:'40A',m:2},{t:'F',s:'Baie',m:1},{t:'G',s:'Mașină spălat',m:1},{t:'H',s:'Boiler',m:1},{t:'',s:'',m:1},{t:'I',s:'Exterior',m:1}]},
- {name:'Rândul 3',items:[{t:'DIF. 30mA',s:'40A',m:2},{t:'J',s:'Dormitor',m:1},{t:'K',s:'Birou',m:1}]}];
+
 const DEF={mods:18,modW:17.5,h:12,paper:'a4',cal:100,upper:true,fill:true};
-const PRESETS=['Iluminat','Prize','Bucătărie','Cuptor','Plită','Baie','Boiler','Mașină spălat','Uscător','Frigider','Hotă','Dormitor','Living','Birou','Exterior','Garaj','Pompă căldură','Încărcare auto','Rezervă'];
 const clone=o=>JSON.parse(JSON.stringify(o));
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
 
@@ -679,7 +776,7 @@ const ls={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return 
   else{
     const old=ls.get('etichete-tablou');
     S=Object.assign({},DEF,old||{});delete S.rows;
-    const id=uid();J={cur:id,list:[{id,name:old?'Lucrarea mea':'Exemplu',upd:Date.now(),rows:old&&old.rows?old.rows:clone(DEMO_ROWS)}]};
+    const id=uid();J={cur:id,list:[{id,name:old?t('myJob'):t('example'),upd:Date.now(),rows:old&&old.rows?old.rows:demoRows()}]};
   }
 }
 const job=()=>J.list.find(x=>x.id===J.cur)||J.list[0];
@@ -742,8 +839,8 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&open)closeSheet()})
 /* --- interfață --- */
 const rowsEl=$('rows');const ros=[];let fxOn=false;
 function fxEnable(on){fxOn=on;const pp=$('pp');pp.classList.toggle('on',!!on);
-  $('ppt').textContent=on?(bt.dev&&bt.dev.name||'Conectată'):'Imprimantă';
-  $('paSub').textContent=on?('pe '+(bt.model==='p12'?'Phomemo P12':'Fichero')):'conectează imprimanta';
+  $('ppt').textContent=on?(bt.dev&&bt.dev.name||t('connected')):t('printer');
+  $('paSub').textContent=on?t('onPrinter',bt.model==='p12'?'Phomemo P12':'Fichero'):t('connectPrn');
   $('printAll').disabled=bt.busy;rowsEl.querySelectorAll('[data-a="print"]').forEach(b=>b.disabled=bt.busy)}
 function nextLetter(){let max=-1;S.rows.forEach(r=>r.items.forEach(it=>{const t=(it.t||'').trim().toUpperCase();
   if(/^[A-Z]{1,2}$/.test(t)){const n=t.length===1?t.charCodeAt(0)-65:(t.charCodeAt(0)-64)*26+t.charCodeAt(1)-65;if(n>max)max=n}}));
@@ -758,27 +855,27 @@ function draw(ri){
   cv.width=Math.max(1,Math.round(cw*dpr));cv.height=Math.round(S.h*k*dpr);cv.style.width=cw+'px';cv.style.height=S.h*k+'px';
   const ctx=cv.getContext('2d');ctx.setTransform(dpr,0,0,dpr,0,0);if(its.length)strip(ctx,its,k);
   const rail=row.querySelector('.rail');
-  rail.innerHTML=its.map((it,ii)=>it.pad?`<button class="pad" data-pad style="width:${it.m*u-2}px" aria-label="Modul liber: adaugă circuit">+</button>`:
-    `<button class="dev${it.m>=2&&/DIF|RCD|30\s?MA|300\s?MA/i.test(it.t+' '+it.s)?' dif':''}${ed&&ed.ri===ri&&ed.ii===ii?' sel':''}" data-ii="${ii}" style="width:${it.m*u-2}px" aria-label="${esc(it.t||'gol')}"><b>${esc(it.t||'·')}</b></button>`).join('');
+  rail.innerHTML=its.map((it,ii)=>it.pad?`<button class="pad" data-pad style="width:${it.m*u-2}px" aria-label="${esc(t('freeMod'))}">+</button>`:
+    `<button class="dev${it.m>=2&&/DIF|RCD|30\s?MA|300\s?MA/i.test(it.t+' '+it.s)?' dif':''}${ed&&ed.ri===ri&&ed.ii===ii?' sel':''}" data-ii="${ii}" style="width:${it.m*u-2}px" aria-label="${esc(it.t||t('empty'))}"><b>${esc(it.t||'·')}</b></button>`).join('');
   const uu=used(r),inf=row.querySelector('.info');
-  inf.textContent=uu>S.mods?`${uu}/${S.mods} mod · prea lung`:`${uu}/${S.mods} mod`;inf.classList.toggle('bad',uu>S.mods);
+  inf.textContent=uu>S.mods?`${uu}/${S.mods} ${t('mod')} · ${t('tooLong')}`:`${uu}/${S.mods} ${t('mod')}`;inf.classList.toggle('bad',uu>S.mods);
 }
 const drawAll=()=>S.rows.forEach((_,i)=>draw(i));
 function meta(){const n=S.rows.reduce((a,r)=>a+r.items.filter(i=>i.t||i.s).length,0);
-  $('meta').textContent=`${S.rows.length} ${S.rows.length===1?'rând':'rânduri'} · ${n} aparate · modul ${String(S.modW).replace('.',',')} mm · bandă ${String(S.h).replace('.',',')} mm`}
+  $('meta').textContent=t('meta',`${S.rows.length} ${S.rows.length===1?t('rows1'):t('rowsN')}`,n,num(S.modW),num(S.h))}
 function syncQuick(ri){const q=rowsEl.querySelector(`[data-r="${ri}"] .quick input`);if(q&&document.activeElement!==q)q.value=S.rows[ri].items.map(ser).join(', ')}
 function render(){
   ros.forEach(o=>o.disconnect());ros.length=0;rowsEl.textContent='';
   const L=nextLetter();
   S.rows.forEach((r,ri)=>{
     const d=document.createElement('section');d.className='row';d.dataset.r=ri;
-    d.innerHTML=`<div class="rh"><input class="nm" aria-label="Nume rând"><span class="info"></span>
-       <button class="ic" data-a="print" aria-label="Imprimă rândul"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9V2h12v7M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg></button>
-       <button class="ic" data-a="menu" aria-label="Mai multe">⋯</button></div>
-     <div class="menu" hidden><button data-a="png">Salvează PNG</button><button data-a="up">▲ Mută sus</button><button data-a="dn">▼ Mută jos</button><button data-a="dup">Duplică</button><button data-a="del" class="del">Șterge rândul</button></div>
+    d.innerHTML=`<div class="rh"><input class="nm" aria-label="${esc(t('rowAria'))}"><span class="info"></span>
+       <button class="ic" data-a="print" aria-label="${esc(t('printRow'))}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9V2h12v7M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg></button>
+       <button class="ic" data-a="menu" aria-label="${esc(t('more'))}">⋯</button></div>
+     <div class="menu" hidden><button data-a="png">${t('png')}</button><button data-a="up">${t('up')}</button><button data-a="dn">${t('dn')}</button><button data-a="dup">${t('dup')}</button><button data-a="del" class="del">${t('delRow')}</button></div>
      <div class="board"><div class="inner"><canvas class="lab"></canvas><div class="rail"></div></div></div>
-     <div class="adds"><button class="main" data-a="c">+ Circuit ${esc(L)}</button><button data-a="d">+ Diferențial</button><button data-a="g">+ Gol</button><button data-a="q">✎ Scriere rapidă</button></div>
-     <div class="quick" hidden><input aria-label="Scriere rapidă" placeholder="DIF. GENERAL/40A:2, A, B, C, -, D"><p>Virgulă între aparate · <b>/</b> text mic · <b>:2</b> = 2 module · <b>-</b> = gol</p></div>`;
+     <div class="adds"><button class="main" data-a="c">${t('circuit')} ${esc(L)}</button><button data-a="d">${t('dif')}</button><button data-a="g">${t('gap')}</button><button data-a="q">${t('quick')}</button></div>
+     <div class="quick" hidden><input aria-label="${esc(t('quick'))}" placeholder="${esc(t('difMain'))}/40A:2, A, B, C, -, D"><p>${t('quickHint')}</p></div>`;
     rowsEl.appendChild(d);
     const nm=d.querySelector('.nm');nm.value=r.name;nm.oninput=()=>{r.name=nm.value;save()};
     const q=d.querySelector('.quick input');q.oninput=()=>{r.items=parse(q.value);draw(ri);meta();save()};
@@ -787,9 +884,9 @@ function render(){
       if(a==='print')printRows([ri]);if(a==='menu'){const m=d.querySelector('.menu');m.hidden=!m.hidden}};
     d.querySelector('.menu').onclick=e=>{const b=e.target.closest('button');if(!b)return;const a=b.dataset.a,R=S.rows;
       if(a==='png'){savePng(ri);return}
-      if(a==='del'){if(!b.dataset.c){b.dataset.c=1;b.textContent='Sigur? Apasă iar';return}R.splice(ri,1);say('Rând șters')}
+      if(a==='del'){if(!b.dataset.c){b.dataset.c=1;b.textContent=t('sure');return}R.splice(ri,1);say(t('rowDeleted'))}
       if(a==='up'&&ri>0)[R[ri-1],R[ri]]=[R[ri],R[ri-1]];if(a==='dn'&&ri<R.length-1)[R[ri+1],R[ri]]=[R[ri],R[ri+1]];
-      if(a==='dup'){const c=clone(r);c.name=(r.name||'Rând')+' (copie)';R.splice(ri+1,0,c)}
+      if(a==='dup'){const c=clone(r);c.name=(r.name||t('row'))+t('copy');R.splice(ri+1,0,c)}
       render();save()};
     d.querySelector('.rail').onclick=e=>{const b=e.target.closest('button');if(!b)return;
       if(b.dataset.pad!=null){r.items.push({t:nextLetter(),s:'',m:1});save();render();editItem(ri,r.items.length-1);return}
@@ -804,24 +901,24 @@ function render(){
 }
 
 /* --- editor aparat --- */
-$('eChips').innerHTML=PRESETS.map(p=>`<button data-p="${esc(p)}">${esc(p)}</button>`).join('');
+const chips=()=>{$('eChips').innerHTML=t('presets').map(p=>`<button data-p="${esc(p)}">${esc(p)}</button>`).join('')};
 function editItem(ri,ii){
   ed={ri,ii};const it=S.rows[ri].items[ii];if(!it)return;
-  $('ePos').textContent=`${S.rows[ri].name||'Rând'} · poziția ${ii+1} din ${S.rows[ri].items.length}`;
+  $('ePos').textContent=t('pos',S.rows[ri].name||t('row'),ii+1,S.rows[ri].items.length);
   $('eT').value=it.t;$('eS').value=it.s;edM();draw(ri);sheet('shEdit');
 }
 const cur=()=>ed&&S.rows[ed.ri]&&S.rows[ed.ri].items[ed.ii];
-function edM(){const it=cur();if(!it)return;$('eM').textContent=it.m+(it.m===1?' modul':' module');$('eMmm').textContent=(it.m*S.modW).toFixed(1).replace('.',',')+' mm'}
+function edM(){const it=cur();if(!it)return;$('eM').textContent=it.m+' '+(it.m===1?t('module1'):t('moduleN'));$('eMmm').textContent=num((it.m*S.modW).toFixed(1))+' mm'}
 $('eT').oninput=()=>{const it=cur();if(!it)return;it.t=$('eT').value;draw(ed.ri);save()};
 $('eS').oninput=()=>{const it=cur();if(!it)return;it.s=$('eS').value;draw(ed.ri);save()};
 $('eChips').onclick=e=>{const b=e.target.closest('button');const it=cur();if(!b||!it)return;it.s=b.dataset.p;$('eS').value=it.s;draw(ed.ri);save()};
 $('eMm').onclick=()=>{const it=cur();if(!it)return;it.m=Math.max(1,it.m-1);edM();draw(ed.ri);save()};
 $('eMp').onclick=()=>{const it=cur();if(!it)return;it.m=Math.min(12,it.m+1);edM();draw(ed.ri);save()};
 const mv=dx=>{const arr=S.rows[ed.ri].items,j=ed.ii+dx;if(j<0||j>=arr.length)return;[arr[j],arr[ed.ii]]=[arr[ed.ii],arr[j]];ed.ii=j;
-  $('ePos').textContent=`${S.rows[ed.ri].name||'Rând'} · poziția ${j+1} din ${arr.length}`;draw(ed.ri);save()};
+  $('ePos').textContent=t('pos',S.rows[ed.ri].name||t('row'),j+1,arr.length);draw(ed.ri);save()};
 $('eL').onclick=()=>mv(-1);$('eR').onclick=()=>mv(1);
-$('eDel').onclick=e=>{const b=e.currentTarget;if(!b.dataset.c){b.dataset.c=1;b.textContent='Sigur?';setTimeout(()=>{b.dataset.c='';b.textContent='Șterge'},2500);return}
-  b.dataset.c='';b.textContent='Șterge';S.rows[ed.ri].items.splice(ed.ii,1);save();closeSheet();say('Aparat șters')};
+$('eDel').onclick=e=>{const b=e.currentTarget;if(!b.dataset.c){b.dataset.c=1;b.textContent=t('sureShort');setTimeout(()=>{b.dataset.c='';b.textContent=t('del')},2500);return}
+  b.dataset.c='';b.textContent=t('del');S.rows[ed.ri].items.splice(ed.ii,1);save();closeSheet();say(t('devDeleted'))};
 
 /* --- setări --- */
 function bindSettings(){
@@ -830,29 +927,29 @@ function bindSettings(){
   ['upper','fill'].forEach(id=>{$(id).checked=!!S[id];$(id).onchange=()=>{S[id]=$(id).checked;drawAll();save()}});
 }
 $('calGo').onclick=()=>{const n=+$('calN').value,mm=+$('calMm').value,dir=+$('calDir').value;if(!(n>0)||!(mm>=0))return;
-  S.modW=Math.round((S.modW+dir*mm/n)*10)/10;$('modW').value=S.modW;drawAll();meta();save();say('Lățime modul: '+String(S.modW).replace('.',',')+' mm. Imprimă un rând de probă.')};
+  S.modW=Math.round((S.modW+dir*mm/n)*10)/10;$('modW').value=S.modW;drawAll();meta();save();say(t('calDone',num(S.modW)))};
 $('setBtn').onclick=()=>sheet('shSet');
-$('addRow').onclick=()=>{S.rows.push({name:'Rândul '+(S.rows.length+1),items:[]});render();save();
+$('addRow').onclick=()=>{S.rows.push({name:t('row')+' '+(S.rows.length+1),items:[]});render();save();
   rowsEl.lastElementChild&&rowsEl.lastElementChild.scrollIntoView({behavior:'smooth',block:'center'})};
-$('reset').onclick=e=>{const b=e.currentTarget;if(b.dataset.c!=='1'){b.dataset.c='1';b.textContent='Sigur? Apasă iar';return}
-  b.dataset.c='';b.textContent='Golește lucrarea';S.rows.splice(0,S.rows.length,...S.rows.map((r,i)=>({name:'Rândul '+(i+1),items:[]})));render();save();closeSheet()};
-$('demo').onclick=()=>{S.rows.splice(0,S.rows.length,...clone(DEMO_ROWS));render();save();closeSheet()};
+$('reset').onclick=e=>{const b=e.currentTarget;if(b.dataset.c!=='1'){b.dataset.c='1';b.textContent=t('sure');return}
+  b.dataset.c='';b.textContent=t('reset');S.rows.splice(0,S.rows.length,...S.rows.map((r,i)=>({name:t('row')+' '+(i+1),items:[]})));render();save();closeSheet()};
+$('demo').onclick=()=>{S.rows.splice(0,S.rows.length,...demoRows());render();save();closeSheet()};
 
 /* --- lucrări --- */
 $('jobName').value=job().name;$('jobName').oninput=()=>{job().name=$('jobName').value;save()};
 function jobsRender(){
-  const fmt=t=>new Date(t).toLocaleDateString('ro-RO',{day:'2-digit',month:'2-digit',year:'numeric'});
-  $('jobList').innerHTML=J.list.slice().sort((a,b)=>b.upd-a.upd).map(j=>`<div class="jb${j.id===J.cur?' cur':''}" data-id="${esc(j.id)}"><div><b>${esc(j.name||'Fără nume')}</b><small>${fmt(j.upd)} · ${j.rows.length} rânduri</small></div>
-    <button data-a="open">${j.id===J.cur?'Deschisă':'Deschide'}</button><button class="ic" data-a="dup" aria-label="Duplică">⧉</button><button class="ic" data-a="del" aria-label="Șterge" style="color:var(--acc)">✕</button></div>`).join('');
+  const fmt=d=>new Date(d).toLocaleDateString(LANG==='fr'?'fr-BE':LANG==='en'?'en-GB':'ro-RO',{day:'2-digit',month:'2-digit',year:'numeric'});
+  $('jobList').innerHTML=J.list.slice().sort((a,b)=>b.upd-a.upd).map(j=>`<div class="jb${j.id===J.cur?' cur':''}" data-id="${esc(j.id)}"><div><b>${esc(j.name||t('noName'))}</b><small>${fmt(j.upd)} · ${j.rows.length} ${j.rows.length===1?t('rows1'):t('rowsN')}</small></div>
+    <button data-a="open">${j.id===J.cur?t('opened'):t('open')}</button><button class="ic" data-a="dup" aria-label="${esc(t('dup'))}">⧉</button><button class="ic" data-a="del" aria-label="${esc(t('del'))}" style="color:var(--acc)">✕</button></div>`).join('');
 }
 function switchJob(id){J.cur=id;S.rows=job().rows;$('jobName').value=job().name;save();render()}
 $('jobsBtn').onclick=()=>{jobsRender();sheet('shJobs')};
-$('jobNew').onclick=()=>{const id=uid();J.list.push({id,name:'',upd:Date.now(),rows:[{name:'Rândul 1',items:[]},{name:'Rândul 2',items:[]},{name:'Rândul 3',items:[]}]});switchJob(id);closeSheet();$('jobName').focus()};
+$('jobNew').onclick=()=>{const id=uid();J.list.push({id,name:'',upd:Date.now(),rows:[1,2,3].map(i=>({name:t('row')+' '+i,items:[]}))});switchJob(id);closeSheet();$('jobName').focus()};
 $('jobList').onclick=e=>{const b=e.target.closest('button');if(!b)return;const id=b.closest('.jb').dataset.id,j=J.list.find(x=>x.id===id),a=b.dataset.a;
   if(a==='open'){switchJob(id);closeSheet()}
-  if(a==='dup'){const n=clone(j);n.id=uid();n.name=(j.name||'Lucrare')+' (copie)';n.upd=Date.now();J.list.push(n);save();jobsRender()}
+  if(a==='dup'){const n=clone(j);n.id=uid();n.name=(j.name||t('job'))+t('copy');n.upd=Date.now();J.list.push(n);save();jobsRender()}
   if(a==='del'){if(!b.dataset.c){b.dataset.c=1;b.textContent='?';return}
-    if(J.list.length===1){say('Trebuie să rămână cel puțin o lucrare.');return}
+    if(J.list.length===1){say(t('keepOne'));return}
     J.list=J.list.filter(x=>x.id!==id);if(J.cur===id)switchJob(J.list[0].id);save();jobsRender()}};
 
 /* --- PDF la scară reală --- */
@@ -865,7 +962,7 @@ async function makePdf(){
   const pieces=[];
   S.rows.forEach(r=>{const its=segs(r);if(!its.length)return;let cur=[],w=0,parts=[];
     its.forEach(it=>{const iw=it.m*S.modW;if(w+iw>maxW&&cur.length){parts.push(cur);cur=[];w=0}cur.push(it);w+=iw});if(cur.length)parts.push(cur);while(parts.length>1&&parts[parts.length-1].every(x=>x.pad))parts.pop();
-    parts.forEach((p,i)=>pieces.push({name:r.name+(parts.length>1?` (bucata ${i+1}/${parts.length})`:''),items:p}))});
+    parts.forEach((p,i)=>pieces.push({name:r.name+(parts.length>1?` (${t('piece')} ${i+1}/${parts.length})`:''),items:p}))});
   if(!pieces.length)throw new Error('gol');
   const capH=4,gap=5;
   for(const p of pieces){
@@ -880,19 +977,19 @@ async function makePdf(){
   }
   doc.setPage(1);const ty=ph-M-4,L=100*f;doc.setDrawColor(0);doc.setLineWidth(0.3);doc.line(M,ty,M+L,ty);
   for(let i=0;i<=10;i++){doc.line(M+i*L/10,ty-(i%5?1.5:3),M+i*L/10,ty)}
-  doc.setFontSize(8);doc.setTextColor(0);doc.text('Linie de test: trebuie sa masoare exact 100 mm. Imprima la 100% / dimensiune reala.  Unifil by VerTech',M+L+4,ty);
+  doc.setFontSize(8);doc.setTextColor(0);doc.text(ascii(t('pdfTest'))+'  Unifil by VerTech',M+L+4,ty);
   return doc.output('blob');
 }
 let dl=null;
 const fname=ext=>(ascii(job().name||'etichete-tablou').replace(/[^\w-]+/g,'-').replace(/^-|-$/g,'')||'etichete-tablou')+ext;
 $('pdf').onclick=async()=>{
-  say('Se generează PDF-ul…');
+  say(t('pdfGen'));
   try{await document.fonts.load('700 20px "Barlow Condensed"');await document.fonts.load('500 20px "Barlow Condensed"');
     const blob=await makePdf(),name=fname('.pdf');
     if(!dl){const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();
-      setTimeout(()=>URL.revokeObjectURL(u),60000);say('PDF gata. Imprimă la 100%.');return}
-    const r=await dl.save({filename:name,data:blob});say(r.status==='saved'?'PDF salvat. Imprimă la 100%.':'Gata.');
-  }catch(e){say(e&&e.message==='gol'?'Nu ai nicio etichetă de imprimat.':e&&e.code==='declined'?'Descărcare anulată.':'Nu s-a putut face PDF-ul ('+((e&&(e.code||e.message))||'eroare')+').')}
+      setTimeout(()=>URL.revokeObjectURL(u),60000);say(t('pdfReady'));return}
+    const r=await dl.save({filename:name,data:blob});say(r.status==='saved'?t('pdfSaved'):t('ok'));
+  }catch(e){say(e&&e.message==='gol'?t('nothing'):e&&e.code==='declined'?t('dlCancel'):t('pdfErr',(e&&(e.code||e.message))||'?'))}
 };
 
 /* --- imprimante Bluetooth --- */
@@ -915,25 +1012,25 @@ async function fxSend(arr,wait=false,timeout=2000){
 async function fxChunks(data){for(let i=0;i<data.length;i+=200){await fxWrite(data.slice(i,i+200));await sleep(20)}}
 async function connect(){
   if(bt.dev&&bt.dev.gatt.connected)return true;
-  if(!navigator.bluetooth){fxStat('Browserul ăsta nu are Bluetooth pentru pagini. Folosește aplicația Android sau Chrome.');return false}
+  if(!navigator.bluetooth){fxStat(t('noBt'));return false}
   try{
-    fxStat('Caut imprimanta…');
+    fxStat(t('searching'));
     const M=MODELS[$('fxModel').value];
     const dev=await navigator.bluetooth.requestDevice({filters:M.prefixes.map(p=>({namePrefix:p})),optionalServices:[M.svc]});
-    dev.addEventListener('gattserverdisconnected',()=>{bt.dev=null;bt.wc=null;fxEnable(false);$('fxCon').textContent='Conectează';fxStat('Imprimanta s-a deconectat')});
+    dev.addEventListener('gattserverdisconnected',()=>{bt.dev=null;bt.wc=null;fxEnable(false);$('fxCon').textContent=t('connect');fxStat(t('lost'))});
     const srv=await dev.gatt.connect(),sv=await srv.getPrimaryService(M.svc);
     bt.wc=await sv.getCharacteristic(M.w);const nc=await sv.getCharacteristic(M.n);bt.model=$('fxModel').value;
     await nc.startNotifications();nc.addEventListener('characteristicvaluechanged',e=>{bt.buf.push(...new Uint8Array(e.target.value.buffer));if(bt.res){const f=bt.res;bt.res=null;f()}});
-    bt.dev=dev;$('fxCon').textContent='Deconectează';fxEnable(true);
-    if(bt.model==='p12'){fxStat('Conectată: '+(dev.name||'Phomemo P12'));return true}
+    bt.dev=dev;$('fxCon').textContent=t('disconnect');fxEnable(true);
+    if(bt.model==='p12'){fxStat(t('connected')+': '+(dev.name||'Phomemo P12'));return true}
     const bat=await fxSend([0x10,0xff,0x50,0xf1],true);
-    fxStat('Conectată: '+(dev.name||'Fichero')+(bat.length>=2?' · baterie '+bat[bat.length-1]+'%':''));
+    fxStat(t('connected')+': '+(dev.name||'Fichero')+(bat.length>=2?' · '+t('battery')+' '+bat[bat.length-1]+'%':''));
     return true;
   }catch(e){
     const n=e&&e.name;
-    fxStat(n==='NotFoundError'?'N-am găsit imprimanta. E pornită?':e&&e.message==='bt_off'?'Pornește Bluetooth-ul.':e&&e.message==='perm'?'Trebuie să dai voie la Bluetooth.':
-      n==='SecurityError'||n==='NotAllowedError'?'Bluetooth e blocat aici. Folosește aplicația Android sau butonul PNG.':
-      'Nu m-am putut conecta: '+((e&&e.message)||e));
+    fxStat(n==='NotFoundError'?t('notFound'):e&&e.message==='bt_off'?t('btOff'):e&&e.message==='perm'?t('perm'):
+      n==='SecurityError'||n==='NotAllowedError'?t('btBlocked'):
+      t('connErr',(e&&e.message)||e));
     return false;
   }
 }
@@ -975,7 +1072,7 @@ async function p12Print(list){
     const feed=Math.round((+$('p12Feed').value||0)*8);let n=0;
     for(const ri of list){
       const r=fxRaster(ri,24);if(!r||!r.rows)continue;n++;
-      fxStat(`Imprim ${S.rows[ri].name||'rândul'} (${n}/${list.length})…`);
+      fxStat(t('printing',S.rows[ri].name||t('row'),n,list.length));
       const rows=r.rows+feed,data=new Uint8Array(rows*12);data.set(r.data);
       for(const c of INIT)await fxSend(c,true,500);
       await fxWrite(new Uint8Array([0x1b,0x40,0x1d,0x76,0x30,0x00,12,0,rows&255,rows>>8]));
@@ -984,8 +1081,8 @@ async function p12Print(list){
       await sleep(100);await fxWrite(new Uint8Array([0x1b,0x64,0x0d]));await sleep(50);await fxWrite(new Uint8Array([0x1b,0x64,0x0d]));
       const est=rows/8/12*1000-(Date.now()-t0);await sleep(Math.max(1500,est));
     }
-    fxStat(n?'Gata, am trimis '+n+(n>1?' rânduri':' rând')+'. Taie pe contur.':'Nu e nimic de imprimat.');
-  }catch(e){fxStat('Eroare la imprimare: '+((e&&e.message)||e))}
+    fxStat(n?t('sentRows',n,n>1?t('rowsN'):t('rows1')):t('nothing'));
+  }catch(e){fxStat(t('printErr',(e&&e.message)||e))}
   bt.busy=false;fxEnable(!!bt.wc);
 }
 async function fxPrint(list){
@@ -995,7 +1092,7 @@ async function fxPrint(list){
   try{
     await document.fonts.load('700 20px "Barlow Condensed"');
     const st=await fxSend([0x10,0xff,0x40],true);
-    if(st.length){const b=st[st.length-1];if(b&2)throw new Error('capacul e deschis');if(b&4)throw new Error('nu are hârtie');if(b&0x50)throw new Error('s-a încălzit, așteaptă puțin')}
+    if(st.length){const b=st[st.length-1];if(b&2)throw new Error(t('lid'));if(b&4)throw new Error(t('noPaper'));if(b&0x50)throw new Error(t('hot'))}
     await fxSend([0x10,0xff,0x10,0x00,+$('fxDen').value],true);await sleep(100);
     const paper=+$('fxPaper').value,cont=paper===2,lab=Math.max(80,Math.round((+$('fxLen').value||29)*8));
     let n=0,tot=0;const parts=[];
@@ -1006,7 +1103,7 @@ async function fxPrint(list){
       its.forEach((it,i)=>{const q=fxLabel(it,lab);parts.push({ri,rows:q.rows,data:q.data,lbl:` · ${it.t||it.s} (${i+1}/${its.length})`})});
     }
     for(const p of parts){
-      tot++;fxStat(`Imprim ${S.rows[p.ri].name||'rândul'}${p.lbl} (${tot}/${parts.length})…`,true);
+      tot++;fxStat(t('printing',(S.rows[p.ri].name||t('row'))+p.lbl,tot,parts.length),true);
       await fxSend([0x10,0xff,0x84,paper],true);await sleep(50);
       await fxSend(new Array(12).fill(0));await sleep(50);
       await fxSend([0x10,0xff,0xfe,0x01]);await sleep(50);
@@ -1015,19 +1112,19 @@ async function fxPrint(list){
       await fxSend([0x1d,0x0c]);await sleep(300);
       await fxSend([0x10,0xff,0xfe,0x45],true,60000);
     }
-    fxStat(!n?'Nu e nimic de imprimat.':cont?'Gata, am trimis '+n+(n>1?' rânduri.':' rând.'):`Gata: ${parts.length} etichete, câte una pe aparat. Taie la semne și lipește fiecare deasupra aparatului ei.`);
-  }catch(e){fxStat('Eroare la imprimare: '+((e&&e.message)||e))}
+    fxStat(!n?t('nothing'):cont?t('sentRows',n,n>1?t('rowsN'):t('rows1')):t('sentLabels',parts.length));
+  }catch(e){fxStat(t('printErr',(e&&e.message)||e))}
   bt.busy=false;fxEnable(!!bt.wc);
 }
 async function printRows(list){
   if(bt.busy)return;
-  if(!list.some(ri=>S.rows[ri]&&S.rows[ri].items.length)){say('Nu e nimic de imprimat.');return}
+  if(!list.some(ri=>S.rows[ri]&&S.rows[ri].items.length)){say(t('nothing'));return}
   if(!bt.wc&&!(await connect()))return;
   fxPrint(list);
 }
 $('printAll').onclick=()=>printRows(S.rows.map((_,i)=>i));
 async function savePng(ri){
-  const its=segs(S.rows[ri]);if(!its.length){say('Rândul e gol.');return}
+  const its=segs(S.rows[ri]);if(!its.length){say(t('rowEmpty'));return}
   await document.fonts.load('700 20px "Barlow Condensed"');
   const K=8,hh=Math.min(S.h,12),oh=S.h;S.h=hh;
   const c=document.createElement('canvas');c.width=Math.round(its.reduce((a,b)=>a+b.m,0)*S.modW*K);c.height=96;
@@ -1036,8 +1133,8 @@ async function savePng(ri){
   try{
     if(dl){await dl.save({filename:name,data:blob})}
     else{const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000)}
-    say('Imagine salvată: '+name);
-  }catch(e){say(e&&e.code==='declined'?'Salvare anulată.':'Nu s-a putut salva imaginea.')}
+    say(t('imgSaved',name));
+  }catch(e){say(e&&e.code==='declined'?t('saveCancel'):t('imgErr'))}
 }
 const fxLenShow=()=>{const p=$('fxModel').value==='p12',c=p||$('fxPaper').value==='2',sh=(id,v)=>{$(id).style.display=v?'':'none'};
   sh('fxLenW',!c);sh('fxOffW',!c);sh('fxPaperW',!p);sh('fxDenW',!p);sh('p12FeedW',p);
@@ -1047,6 +1144,9 @@ $('fxDen').value='2';
 {const p=ls.get('etichete-fx2');if(p){$('fxPaper').value=p.p;$('fxDen').value=p.d;$('fxFlip').checked=p.f;$('fxLen').value=p.l||29;$('fxOff').value=p.o||0;if(p.m)$('fxModel').value=p.m;if(p.pf!=null)$('p12Feed').value=p.pf}}
 fxLenShow();['fxModel','p12Feed','fxPaper','fxDen','fxFlip','fxLen','fxOff'].forEach(id=>$(id).addEventListener('change',fxPrefs));
 
+applyLang();chips();$('fxs').textContent=t('notConn');$('fxCon').textContent=t('connect');
+$('lang').value=LANG;$('lang').onchange=()=>{LANG=$('lang').value;try{localStorage.setItem('unifil-et-lang',LANG)}catch(e){}
+  applyLang();chips();$('fxs').textContent=bt.wc?t('connected')+': '+(bt.dev&&bt.dev.name||''):t('notConn');$('fxCon').textContent=bt.wc?t('disconnect'):t('connect');render()};
 bindSettings();render();save();
 document.fonts&&document.fonts.ready.then(drawAll);
 if(window.claude&&claude.use){
